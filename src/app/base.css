@@ -40,3 +40,6 @@ html.u-frac .pair-unit-frac, .u-frac .pair-unit-frac { display: inline; }
 .sw-low .mode-switch { margin-top: 150px; }
 /* CJK labels have taller line boxes than digits: fix the row height so 現在 does not push its column down */
 .ta-ht, .yc-hours li > span:first-child { display: block; line-height: 16px; height: 16px; }
+/* today block lowered to between the top and the center of the screen */
+.hero-low .tb-hero { padding-top: 15vh; }
+.hero-low .mode-switch { margin-top: 9vh; }

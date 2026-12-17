@@ -46,7 +46,7 @@ export function App() {
             .filter((v) => v.id !== 'baseline' && (gallery === '1' || v.id.startsWith(gallery)))
             .map((v) => (
               <div key={v.id} className="dev-frame">
-                <v.Home place={places.current} forecast={state.forecast} mode={settings.mode} onModeChange={(mode) => update({ mode })} />
+                <v.Home place={places.current} forecast={state.forecast} mode={settings.mode} onModeChange={(mode) => update({ mode })} showSwitch={settings.showSwitch} />
               </div>
             ))}
         </div>
@@ -57,6 +57,7 @@ export function App() {
           forecast={state.forecast}
           mode={settings.mode}
           onModeChange={(mode) => update({ mode })}
+          showSwitch={settings.showSwitch}
         />
       )}
       {sheet === 'places' && (
@@ -72,6 +73,8 @@ export function App() {
         <SettingsSheet
           mode={settings.mode}
           onModeChange={(mode) => update({ mode })}
+          showSwitch={settings.showSwitch}
+          onShowSwitchChange={(showSwitch) => update({ showSwitch })}
           fractionUnit={settings.fractionUnit}
           onFractionUnitChange={(fractionUnit) => update({ fractionUnit })}
           variant={variant.id}

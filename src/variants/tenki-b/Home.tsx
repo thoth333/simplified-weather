@@ -11,7 +11,7 @@ import '../yahoo-c/style.css';
 import './style.css';
 
 /** tenki.jp colors; one large hero card, everything else compact. */
-export function TenkiBHome({ place, forecast, mode, onModeChange, rootClass = '', bigSwitch }: HomeProps) {
+export function TenkiBHome({ place, forecast, mode, onModeChange, rootClass = '', bigSwitch, showSwitch = true }: HomeProps) {
   const m = buildModel(forecast);
   return (
     <div className={`v-tenki tb ${rootClass}`}>
@@ -28,7 +28,7 @@ export function TenkiBHome({ place, forecast, mode, onModeChange, rootClass = ''
           <span className="tb-pop">降水 {formatPop(m.today.precipProbability)}</span>
         </div>
         <CurrentLine forecast={forecast} className="tb-now" />
-        {bigSwitch && <ModeSwitch mode={mode} onChange={onModeChange} />}
+        {bigSwitch && showSwitch && <ModeSwitch mode={mode} onChange={onModeChange} />}
       </section>
       <section className="ta-card ta-hours">
         {m.hours.slice(0, 12).map((h) => (

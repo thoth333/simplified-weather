@@ -11,6 +11,8 @@ export interface HomeProps {
   rootClass?: string;
   /** show the large 通常/約分/小数 switch under the hero */
   bigSwitch?: boolean;
+  /** user setting: hide the big switch even on variants that have it */
+  showSwitch?: boolean;
 }
 
 export interface Variant {

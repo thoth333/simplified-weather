@@ -9,7 +9,7 @@ import type { HomeProps } from '../types';
 import './style.css';
 
 /** Yahoo-style colors, but whitespace and hairlines only. */
-export function YahooCHome({ place, forecast, mode, onModeChange, rootClass = '', bigSwitch }: HomeProps) {
+export function YahooCHome({ place, forecast, mode, onModeChange, rootClass = '', bigSwitch, showSwitch = true }: HomeProps) {
   const m = buildModel(forecast);
   return (
     <div className={`v-yahoo yc ${rootClass}`}>
@@ -25,7 +25,7 @@ export function YahooCHome({ place, forecast, mode, onModeChange, rootClass = ''
           <span>{m.today.label}</span>
         </div>
         <CurrentLine forecast={forecast} className="yc-now" />
-        {bigSwitch && <ModeSwitch mode={mode} onChange={onModeChange} />}
+        {bigSwitch && showSwitch && <ModeSwitch mode={mode} onChange={onModeChange} />}
       </div>
       <ul className="yc-hours">
         {m.hours.slice(0, 8).map((h) => (

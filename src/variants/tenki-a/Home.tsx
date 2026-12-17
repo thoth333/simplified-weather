@@ -9,7 +9,7 @@ import type { HomeProps } from '../types';
 import './style.css';
 
 /** tenki.jp-style: one hero card with today centered and tomorrow underneath. */
-export function TenkiAHome({ place, forecast, mode, onModeChange, rootClass = '', bigSwitch }: HomeProps) {
+export function TenkiAHome({ place, forecast, mode, onModeChange, rootClass = '', bigSwitch, showSwitch = true }: HomeProps) {
   const m = buildModel(forecast);
   return (
     <div className={`v-tenki ta ${rootClass}`}>
@@ -30,7 +30,7 @@ export function TenkiAHome({ place, forecast, mode, onModeChange, rootClass = ''
           <span className="ta-pop">降水 {formatPop(m.today.precipProbability)}</span>
         </div>
         <CurrentLine forecast={forecast} />
-        {bigSwitch && <ModeSwitch mode={mode} onChange={onModeChange} />}
+        {bigSwitch && showSwitch && <ModeSwitch mode={mode} onChange={onModeChange} />}
         {m.tomorrow && (
           <div className="ta-tom">
             <span>
