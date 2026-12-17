@@ -1,6 +1,7 @@
 import { CurrentLine } from '../../components/CurrentLine';
 import { Icon } from '../../components/Icon';
 import { GearButton, PlaceButton } from '../../components/HeaderControls';
+import { ModeSwitch } from '../../components/ModeSwitch';
 import { Pair } from '../../components/Pair';
 import { formatDay, formatLongDay, formatPop, hourOf } from '../../core/format';
 import { buildModel, hourText } from '../model';
@@ -8,10 +9,10 @@ import type { HomeProps } from '../types';
 import './style.css';
 
 /** Yahoo-style colors, but whitespace and hairlines only. */
-export function YahooCHome({ place, forecast, mode }: HomeProps) {
+export function YahooCHome({ place, forecast, mode, onModeChange, rootClass = '', bigSwitch }: HomeProps) {
   const m = buildModel(forecast);
   return (
-    <div className="v-yahoo yc">
+    <div className={`v-yahoo yc ${rootClass}`}>
       <div className="yc-top">
         <span className="yc-place"><PlaceButton name={place.name} /></span>
         <GearButton />
@@ -24,6 +25,7 @@ export function YahooCHome({ place, forecast, mode }: HomeProps) {
           <span>{m.today.label}</span>
         </div>
         <CurrentLine forecast={forecast} className="yc-now" />
+        {bigSwitch && <ModeSwitch mode={mode} onChange={onModeChange} />}
       </div>
       <ul className="yc-hours">
         {m.hours.slice(0, 8).map((h) => (

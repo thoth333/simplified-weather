@@ -1,6 +1,7 @@
 import { CurrentLine } from '../../components/CurrentLine';
 import { GearButton, PlaceButton } from '../../components/HeaderControls';
 import { Icon } from '../../components/Icon';
+import { ModeSwitch } from '../../components/ModeSwitch';
 import { Pair } from '../../components/Pair';
 import { formatDay, formatPop } from '../../core/format';
 import { buildModel, hourText } from '../model';
@@ -8,10 +9,10 @@ import type { HomeProps } from '../types';
 import './style.css';
 
 /** tenki.jp-style: one hero card with today centered and tomorrow underneath. */
-export function TenkiAHome({ place, forecast, mode }: HomeProps) {
+export function TenkiAHome({ place, forecast, mode, onModeChange, rootClass = '', bigSwitch }: HomeProps) {
   const m = buildModel(forecast);
   return (
-    <div className="v-tenki ta">
+    <div className={`v-tenki ta ${rootClass}`}>
       <header className="ta-head">
         <span className="ta-pill">
           <PlaceButton name={place.name} />
@@ -29,6 +30,7 @@ export function TenkiAHome({ place, forecast, mode }: HomeProps) {
           <span className="ta-pop">降水 {formatPop(m.today.precipProbability)}</span>
         </div>
         <CurrentLine forecast={forecast} />
+        {bigSwitch && <ModeSwitch mode={mode} onChange={onModeChange} />}
         {m.tomorrow && (
           <div className="ta-tom">
             <span>

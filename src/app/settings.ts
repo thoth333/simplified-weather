@@ -12,7 +12,7 @@ export interface Settings {
 }
 
 // Dark mode is postponed: light only until the light designs are settled.
-const DEFAULTS: Settings = { mode: 'fraction', theme: 'light', variant: 'yahoo-b' };
+const DEFAULTS: Settings = { mode: 'fraction', theme: 'light', variant: 'yahoo-c' };
 
 function load(): Settings {
   try {

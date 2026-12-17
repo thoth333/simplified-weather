@@ -1,6 +1,0 @@
-.yb-date { background: var(--band); padding: 8px 14px; font-weight: 700; font-size: 15px; margin-top: 14px; }
-.yb-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
-.yb-day { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 4px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); font-size: 13px; }
-.yb-day:nth-child(3n) { border-right: 0; }
-.yb-dp { font-size: 20px; font-weight: 700; }
-.yb-dq { color: var(--sub); }

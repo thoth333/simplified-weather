@@ -7,6 +7,10 @@ export interface HomeProps {
   forecast: Forecast;
   mode: Mode;
   onModeChange: (mode: Mode) => void;
+  /** extra root class (variants of the same design) */
+  rootClass?: string;
+  /** show the large 通常/約分/小数 switch under the hero */
+  bigSwitch?: boolean;
 }
 
 export interface Variant {
