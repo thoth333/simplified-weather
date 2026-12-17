@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ModeToggle } from '../components/ModeToggle';
 import type { Mode } from '../core/simplify';
 import { searchPlaces, type Place } from '../data/openMeteo';
-import { variants } from '../variants/registry';
 
 function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
   return (
@@ -130,12 +129,10 @@ interface SettingsSheetProps {
   onShowSwitchChange: (v: boolean) => void;
   fractionUnit: boolean;
   onFractionUnitChange: (v: boolean) => void;
-  variant: string;
-  onVariantChange: (id: string) => void;
   onClose: () => void;
 }
 
-export function SettingsSheet({ mode, onModeChange, showSwitch, onShowSwitchChange, fractionUnit, onFractionUnitChange, variant, onVariantChange, onClose }: SettingsSheetProps) {
+export function SettingsSheet({ mode, onModeChange, showSwitch, onShowSwitchChange, fractionUnit, onFractionUnitChange, onClose }: SettingsSheetProps) {
   return (
     <Sheet title="設定" onClose={onClose}>
       <div className="sheet-field">
@@ -144,23 +141,13 @@ export function SettingsSheet({ mode, onModeChange, showSwitch, onShowSwitchChan
       </div>
       <p className="sheet-note">約分: 最高 / 最低 を約分して表示します(例 9 / 6 は 3 / 2)。小数: 最高 ÷ 最低 を小数で表示します(例 1.5)。通常: 約分せずに最高 / 最低をそのまま表示します(例 9℃ / 6℃)。</p>
       <label className="sheet-field">
-        <span>画面中央の切替ボタン(対応する案のみ)</span>
+        <span>画面中央の切替ボタン</span>
         <input type="checkbox" checked={showSwitch} onChange={(e) => onShowSwitchChange(e.target.checked)} />
       </label>
       <label className="sheet-field">
         <span>約分のときも ℃ を付ける</span>
         <input type="checkbox" checked={fractionUnit} onChange={(e) => onFractionUnitChange(e.target.checked)} />
       </label>
-      <div className="sheet-field">
-        <span>デザイン案(仮)</span>
-      </div>
-      <div className="variant-pick">
-        {variants.map((v) => (
-          <button key={v.id} type="button" aria-pressed={v.id === variant} onClick={() => onVariantChange(v.id)}>
-            {v.name}
-          </button>
-        ))}
-      </div>
     </Sheet>
   );
 }

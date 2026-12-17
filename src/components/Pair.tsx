@@ -12,7 +12,7 @@ interface Props {
 }
 
 /**
- * "3 / 2" (fraction) or "1.5" (decimal), as separate spans so a variant can
+ * "3 / 2" (fraction) or "1.5" (decimal), as separate spans so each side can
  * color the max and min sides. Tapping toggles the original values / steps.
  */
 export function Pair({ max, min, mode, className = '', style, explainable = true }: Props) {

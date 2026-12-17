@@ -1,11 +1,6 @@
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 body { -webkit-text-size-adjust: 100%; }
-.dev-switcher {
-  position: fixed; right: 4px; bottom: 4px; z-index: 1000;
-  display: flex; gap: 4px; padding: 4px;
-  background: rgba(0, 0, 0, 0.7); border-radius: 6px; font-size: 12px;
-}
 
 body { font-family: system-ui, 'Noto Sans JP', sans-serif; font-feature-settings: 'palt'; }
 .icon { display: block; flex: none; }
@@ -23,26 +18,14 @@ body { font-family: system-ui, 'Noto Sans JP', sans-serif; font-feature-settings
 .pair-detail { font-size: 0.5em; font-weight: 400; color: var(--sub, inherit); }
 .mode-toggle { display: inline-flex; }
 .mode-toggle button { font: inherit; border: 0; background: none; color: inherit; padding: 4px 10px; }
-.dev-gallery { display: flex; gap: 12px; align-items: flex-start; width: max-content; padding: 8px; background: #888; }
-.dev-frame { width: 390px; flex: none; overflow: hidden; }
 .place-btn { font: inherit; color: inherit; background: none; border: 0; padding: 0; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
 .place-btn svg { opacity: 0.55; }
 .gear-btn { background: none; border: 0; padding: 6px; color: inherit; opacity: 0.75; cursor: pointer; display: inline-flex; }
 .now-line { font-size: 14px; color: var(--sub, inherit); font-variant-numeric: tabular-nums; }
-.now-line small { font-size: 11px; opacity: 0.75; margin-left: 8px; }
 .pair-unit { font-size: 0.5em; font-weight: 500; }
 .pair-unit-frac { display: none; }
 html.u-frac .pair-unit-frac, .u-frac .pair-unit-frac { display: inline; }
-.mode-switch { display: flex; margin: 76px auto 4px; width: calc(100% - 48px); max-width: 360px; border: 2px solid var(--text, #333); border-radius: 16px; overflow: hidden; }
+.mode-switch { display: flex; margin: 0 auto; width: calc(100% - 48px); max-width: 360px; border: 2px solid var(--text, #333); border-radius: 16px; overflow: hidden; }
 .mode-switch button { flex: 1; padding: 14px 0; border: 0; border-right: 2px solid var(--text, #333); background: transparent; color: var(--text, #333); font: inherit; font-size: 20px; font-weight: 700; }
 .mode-switch button:last-child { border-right: 0; }
 .mode-switch button[aria-pressed='true'] { background: var(--text, #333); color: var(--bg, #fff); }
-.sw-low .mode-switch { margin-top: 150px; }
-/* CJK labels have taller line boxes than digits: fix the row height so 現在 does not push its column down */
-.ta-ht, .yc-hours li > span:first-child { display: block; line-height: 16px; height: 16px; }
-/* today block lowered to between the top and the center of the screen */
-.hero-low .tb-hero { padding-top: 15vh; }
-.hero-low .mode-switch { margin-top: 9vh; }
-/* extra distance between the hero/switch and the hourly block */
-.gap-sw .mode-switch { margin-top: 12vh; margin-bottom: 6vh; }
-.gap-2x .tb-hero { padding-bottom: 12vh; }

@@ -3,8 +3,9 @@ import { hourOf } from '../core/format';
 import type { DayForecast, Forecast, HourForecast } from '../data/openMeteo';
 
 export interface HourView extends HourForecast {
-  /** the first entry: shown as "現在" with the observed temperature when available */
+  /** the first entry: shown as "現在" with the observed temperature */
   isNow: boolean;
+  night: boolean;
 }
 
 export interface HomeModel {
@@ -17,7 +18,7 @@ export interface HomeModel {
 
 export function buildModel(forecast: Forecast): HomeModel {
   const hours = upcomingHours(forecast, 24).map<HourView>((h, i) =>
-    i === 0 ? { ...h, isNow: true, temperature: forecast.current.temperature } : { ...h, isNow: false },
+    ({ ...h, isNow: i === 0, night: hourOf(h.time) >= 18 || hourOf(h.time) < 6, ...(i === 0 ? { temperature: forecast.current.temperature } : {}) }),
   );
   return {
     today: forecast.daily[0]!,

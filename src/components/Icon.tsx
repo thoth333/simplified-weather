@@ -42,7 +42,7 @@ function Moon({ cx, cy, r }: { cx: number; cy: number; r: number }) {
   );
 }
 
-/** Flat weather icon. Colors come from CSS variables so each variant can restyle it. */
+/** Flat weather icon. Colors come from CSS variables so the theme can restyle it. */
 export function Icon({ kind, night = false, size = 32, className }: Props) {
   const body = (() => {
     switch (kind) {

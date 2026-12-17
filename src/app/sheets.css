@@ -17,6 +17,3 @@
 .sheet-toggle button { font-size: 14px; padding: 7px 16px; color: #1b1b1b; }
 .sheet-toggle button[aria-pressed='true'] { background: #1b1b1b; color: #fff; }
 .sheet-note { color: #666; font-size: 12px; line-height: 1.6; margin: 6px 0 0; }
-.variant-pick { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0 12px; }
-.variant-pick button { min-width: 52px; padding: 10px 12px; border: 1px solid #ccc; border-radius: 8px; background: #fff; color: #111; font-size: 15px; }
-.variant-pick button[aria-pressed='true'] { background: #111; color: #fff; border-color: #111; }

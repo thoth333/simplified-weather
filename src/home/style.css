@@ -1,0 +1,34 @@
+.home {
+  --bg: #fff; --card: #fff; --head: #0061ca; --text: #222; --sub: #777; --line: #e3e3e3; --accent: #0061ca;
+  --max: #f43f51; --min: #578cda; --sep: #aaa;
+  --ic-sun: #e8552b; --ic-cloud: #c3c8cf; --ic-rain: #2f78d6; --ic-moon: #e8b90f;
+  background: var(--bg); color: var(--text); min-height: 100vh;
+}
+[data-theme='dark'] .home {
+  --bg: #101114; --card: #1b1d22; --head: #0b3f80; --text: #ececec; --sub: #9a9fa8; --line: #2b2e35; --accent: #6aa5f0;
+  --max: #ff6b7a; --min: #7fa8e6; --sep: #666; --ic-cloud: #8a919c;
+}
+.ta-card { background: var(--card); margin: 10px 10px 0; border-radius: 8px; padding: 14px 12px; }
+.ta-hours { display: flex; overflow-x: auto; padding: 10px 4px; scrollbar-width: none; }
+.ta-hours::-webkit-scrollbar { display: none; }
+.ta-h { flex: none; width: 46px; display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 14px; }
+.ta-ht { color: var(--sub); font-size: 12px; }
+.ta-hp { color: var(--accent); font-size: 12px; }
+.home-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px 0; }
+.home-place { font-size: 15px; color: var(--sub); }
+.tb-hero { background: var(--card); padding: 15vh 16px 18px; text-align: center; }
+.tb-date { color: var(--sub); font-size: 14px; }
+.tb-pair { display: block; font-size: 68px; font-weight: 700; line-height: 1.1; margin: 4px 0 8px; }
+.tb-cond { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; }
+.tb-pop { color: var(--accent); font-weight: 400; font-size: 14px; margin-left: 8px; }
+.tb-sec { background: var(--card); padding: 6px 14px; }
+.tb-row { display: grid; grid-template-columns: 6em 32px 1fr auto; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.tb-row:last-child { border-bottom: 0; }
+.tb-rp { font-size: 20px; font-weight: 700; text-align: center; }
+.tb-rq { color: var(--accent); width: 3em; text-align: right; }
+.tb-now { margin-top: 6px; }
+/* today block sits between the top and the center of the screen */
+.tb-hero .mode-switch { margin-top: 12vh; margin-bottom: 6vh; }
+.tb-hero.no-switch { padding-bottom: 12vh; }
+/* CJK labels have taller line boxes than digits: fix the row height so 現在 does not push its column down */
+.ta-ht { display: block; line-height: 16px; height: 16px; }

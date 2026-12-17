@@ -1,25 +1,24 @@
-import { Icon } from '../../components/Icon';
-import { CurrentLine } from '../../components/CurrentLine';
-import { GearButton, PlaceButton } from '../../components/HeaderControls';
-import { ModeSwitch } from '../../components/ModeSwitch';
-import { Pair } from '../../components/Pair';
-import { formatDay, formatLongDay, formatPop } from '../../core/format';
-import { buildModel, hourText } from '../model';
-import type { HomeProps } from '../types';
-import '../tenki-a/style.css';
-import '../yahoo-c/style.css';
+import { CurrentLine } from '../components/CurrentLine';
+import { GearButton, PlaceButton } from '../components/HeaderControls';
+import { Icon } from '../components/Icon';
+import { ModeSwitch } from '../components/ModeSwitch';
+import { Pair } from '../components/Pair';
+import { formatDay, formatLongDay, formatPop } from '../core/format';
+import { buildModel, hourText } from './model';
+import type { HomeProps } from './types';
 import './style.css';
 
-/** tenki.jp colors; one large hero card, everything else compact. */
-export function TenkiBHome({ place, forecast, mode, onModeChange, rootClass = '', bigSwitch, showSwitch = true }: HomeProps) {
+export function Home({ place, forecast, mode, onModeChange, showSwitch }: HomeProps) {
   const m = buildModel(forecast);
   return (
-    <div className={`v-tenki tb ${rootClass}`}>
-      <div className="yc-top">
-        <span className="yc-place"><PlaceButton name={place.name} /></span>
+    <div className="home">
+      <div className="home-top">
+        <span className="home-place">
+          <PlaceButton name={place.name} />
+        </span>
         <GearButton />
       </div>
-      <section className="tb-hero">
+      <section className={`tb-hero ${showSwitch ? '' : 'no-switch'}`}>
         <div className="tb-date">{formatLongDay(m.today.date)}</div>
         <Pair max={m.today.max} min={m.today.min} mode={mode} className="tb-pair" />
         <div className="tb-cond">
@@ -28,13 +27,13 @@ export function TenkiBHome({ place, forecast, mode, onModeChange, rootClass = ''
           <span className="tb-pop">降水 {formatPop(m.today.precipProbability)}</span>
         </div>
         <CurrentLine forecast={forecast} className="tb-now" />
-        {bigSwitch && showSwitch && <ModeSwitch mode={mode} onChange={onModeChange} />}
+        {showSwitch && <ModeSwitch mode={mode} onChange={onModeChange} />}
       </section>
       <section className="ta-card ta-hours">
         {m.hours.slice(0, 12).map((h) => (
           <div key={h.time} className="ta-h">
             <span className="ta-ht">{hourText(h)}</span>
-            <Icon kind={h.icon} night={Number(h.time.slice(11, 13)) >= 18 || Number(h.time.slice(11, 13)) < 6} size={26} />
+            <Icon kind={h.icon} night={h.night} size={26} />
             <span>{Math.round(h.temperature)}</span>
             <span className="ta-hp">{formatPop(h.precipProbability)}</span>
           </div>
