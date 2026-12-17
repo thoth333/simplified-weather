@@ -1,4 +1,5 @@
 import { createRoot } from 'react-dom/client';
+import { App } from './app/App';
+import './app/base.css';
 
-// UI is not built yet. Variants will live under src/variants/.
-createRoot(document.getElementById('app')!).render(<div>約分天気</div>);
+createRoot(document.getElementById('app')!).render(<App />);

@@ -1,0 +1,8 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { -webkit-text-size-adjust: 100%; }
+.dev-switcher {
+  position: fixed; right: 4px; bottom: 4px; z-index: 1000;
+  display: flex; gap: 4px; padding: 4px;
+  background: rgba(0, 0, 0, 0.7); border-radius: 6px; font-size: 12px;
+}
