@@ -1,5 +1,29 @@
 package dev.thwth.simplifiedweather;
 
+import android.os.Bundle;
+import android.view.View;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
 import com.getcapacitor.BridgeActivity;
 
-public class MainActivity extends BridgeActivity {}
+public class MainActivity extends BridgeActivity {
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        // Edge-to-edge is forced on newer Android: keep the web content out of the
+        // status bar / navigation bar / camera cutout by padding the root view.
+        View content = findViewById(android.R.id.content);
+        ViewCompat.setOnApplyWindowInsetsListener(content, (v, windowInsets) -> {
+            Insets bars = windowInsets.getInsets(
+                WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+            return WindowInsetsCompat.CONSUMED;
+        });
+        // white page background -> dark status bar icons
+        WindowCompat.getInsetsController(getWindow(), content).setAppearanceLightStatusBars(true);
+        WindowCompat.getInsetsController(getWindow(), content).setAppearanceLightNavigationBars(true);
+        getWindow().getDecorView().setBackgroundColor(0xFFFFFFFF);
+    }
+}

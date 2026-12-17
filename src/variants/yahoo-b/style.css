@@ -1,15 +1,4 @@
-.yb-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; font-size: 18px; font-weight: 700; background: var(--bg); border-bottom: 1px solid var(--line); }
-.yb .mode-toggle button { font-size: 13px; color: var(--accent); }
-.yb .mode-toggle button[aria-pressed='true'] { font-weight: 700; text-decoration: underline; }
 .yb-date { background: var(--band); padding: 8px 14px; font-weight: 700; font-size: 15px; margin-top: 14px; }
-.yb-hero { text-align: center; padding: 26px 14px 22px; }
-.yb-hdate { font-size: 14px; color: var(--sub); margin-bottom: 12px; }
-.yb-cond { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 17px; font-weight: 700; margin: 14px 0 4px; }
-.yb-cells { display: flex; justify-content: center; }
-.yb-cell { min-width: 120px; text-align: center; font-size: 60px; line-height: 1.15; font-weight: 700; padding: 10px 8px 8px; border-top: 4px solid; background: var(--cell); }
-.yb-max { color: var(--max); border-color: var(--max); }
-.yb-min { color: var(--min); border-color: var(--min); }
-.yb-dec { min-width: 240px; color: var(--text); border-color: var(--accent); }
 .yb-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
 .yb-day { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 4px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); font-size: 13px; }
 .yb-day:nth-child(3n) { border-right: 0; }
