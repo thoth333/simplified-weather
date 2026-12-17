@@ -138,7 +138,7 @@ export function SettingsSheet({ mode, onModeChange, variant, onVariantChange, on
         <span>気温の表示</span>
         <ModeToggle mode={mode} onChange={onModeChange} className="sheet-toggle" />
       </div>
-      <p className="sheet-note">約分: 最高 / 最低 を約分して表示します(例 9 / 6 は 3 / 2)。小数: 最高 ÷ 最低 を小数で表示します(例 1.5)。通常: 約分せずに最高 / 最低をそのまま表示します(例 9° / 6°)。</p>
+      <p className="sheet-note">約分: 最高 / 最低 を約分して表示します(例 9 / 6 は 3 / 2)。小数: 最高 ÷ 最低 を小数で表示します(例 1.5)。通常: 約分せずに最高 / 最低をそのまま表示します(例 9℃ / 6℃)。</p>
       <div className="sheet-field">
         <span>デザイン案(仮)</span>
       </div>
