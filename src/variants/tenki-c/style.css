@@ -1,7 +1,7 @@
 .v-tenki.tc { background: var(--card); }
-.tc-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: var(--head); color: #fff; font-size: 15px; font-weight: 700; }
-.tc .mode-toggle button { color: #fff; opacity: 0.7; font-size: 12px; padding: 2px 8px; }
-.tc .mode-toggle button[aria-pressed='true'] { opacity: 1; font-weight: 700; }
+.tc-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: var(--card); color: var(--text); border-bottom: 1px solid var(--line); font-size: 15px; font-weight: 700; }
+.tc .mode-toggle button { color: var(--sub); font-size: 12px; padding: 2px 8px; }
+.tc .mode-toggle button[aria-pressed='true'] { color: var(--text); font-weight: 700; }
 .tc-today { display: flex; align-items: center; gap: 18px; padding: 22px 18px; }
 .tc-label { font-size: 15px; color: var(--sub); }
 .tc-pair { font-size: 52px; font-weight: 700; line-height: 1.1; }

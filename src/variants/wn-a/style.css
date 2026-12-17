@@ -13,9 +13,9 @@
 .wn-tile[data-k='drizzle'], .wn-tile[data-k='rain'] { background: #0a6cff; }
 .wn-tile[data-k='snow'] { background: #7aa9ee; }
 .wn-tile[data-k='thunder'] { background: #3b4250; }
-.wa-bar { background: var(--head); color: #fff; padding: 16px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 20px; }
-.wa .mode-toggle button { color: #fff; opacity: 0.7; font-size: 13px; }
-.wa .mode-toggle button[aria-pressed='true'] { opacity: 1; font-weight: 700; }
+.wa-bar { background: var(--bg); color: var(--text); padding: 16px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 20px; }
+.wa .mode-toggle button { color: var(--sub); font-size: 13px; }
+.wa .mode-toggle button[aria-pressed='true'] { color: var(--text); font-weight: 700; }
 .wa-card { background: var(--card); margin: 10px 8px 0; border-radius: 10px; padding: 12px 0 10px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); overflow: hidden; }
 .wa-now { padding: 12px 14px; }
 .wa-now-t { color: var(--accent); font-weight: 700; font-size: 17px; }

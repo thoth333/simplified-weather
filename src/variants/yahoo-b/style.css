@@ -1,4 +1,4 @@
-.yb-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; font-size: 18px; font-weight: 700; background: var(--band); border-bottom: 2px solid var(--accent); }
+.yb-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; font-size: 18px; font-weight: 700; background: var(--bg); border-bottom: 1px solid var(--line); }
 .yb .mode-toggle button { font-size: 13px; color: var(--accent); }
 .yb .mode-toggle button[aria-pressed='true'] { font-weight: 700; text-decoration: underline; }
 .yb-date { background: var(--band); padding: 8px 14px; font-weight: 700; font-size: 15px; margin-top: 14px; }

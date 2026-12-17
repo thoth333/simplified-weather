@@ -1,4 +1,5 @@
-.v-ios.ic { --bg: #0b0c0f; --text: #f2f2f2; --sub: #8d9199; --line: #23252b; --max: #fff; --min: #8d9199; --sep: #555; padding: 0 20px; }
+.v-ios.ic { --bg: #f7f7f5; --text: #151515; --sub: #7b8088; --line: #dedede; --max: #151515; --min: #8a8f97; --sep: #b3b3b3; padding: 0 20px; }
+[data-theme='dark'] .v-ios.ic { --bg: #0b0c0f; --text: #f2f2f2; --sub: #8d9199; --line: #23252b; --max: #fff; --min: #8d9199; --sep: #555; }
 .ic-top { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; color: var(--sub); }
 .ic-pair { display: block; font-size: 96px; font-weight: 200; line-height: 1.1; margin-top: 36px; }
 .ic-label { color: var(--sub); font-size: 17px; margin-bottom: 36px; }

@@ -9,7 +9,8 @@ export interface Settings {
   theme: 'system' | 'light' | 'dark';
 }
 
-const DEFAULTS: Settings = { mode: 'fraction', theme: 'system' };
+// Dark mode is postponed: light only until the light designs are settled.
+const DEFAULTS: Settings = { mode: 'fraction', theme: 'light' };
 
 function load(): Settings {
   try {
