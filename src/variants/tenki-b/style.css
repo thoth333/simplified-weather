@@ -3,7 +3,7 @@
 .tb .mode-toggle button[aria-pressed='true'] { color: var(--text); font-weight: 700; }
 .tb-hero { background: var(--card); padding: 22px 16px 18px; text-align: center; }
 .tb-date { color: var(--sub); font-size: 14px; }
-.tb-pair { display: block; font-size: 76px; font-weight: 700; line-height: 1.1; margin: 4px 0 8px; }
+.tb-pair { display: block; font-size: 68px; font-weight: 700; line-height: 1.1; margin: 4px 0 8px; }
 .tb-cond { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; }
 .tb-pop { color: var(--accent); font-weight: 400; font-size: 14px; margin-left: 8px; }
 .tb-sec { background: var(--card); padding: 6px 14px; }

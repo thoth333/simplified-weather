@@ -13,9 +13,7 @@ const derive = (Base: ComponentType<HomeProps>, extra: Partial<HomeProps>): Comp
 
 export const variants: Variant[] = [
   { id: 'yahoo-c', name: 'Y-C', Home: YahooCHome },
-  { id: 'yahoo-c-l', name: 'Y-C ℃大', Home: derive(YahooCHome, { rootClass: 'u-l' }) },
-  { id: 'yahoo-c-s', name: 'Y-C ℃小', Home: derive(YahooCHome, { rootClass: 'u-s' }) },
-  { id: 'yahoo-c-b', name: 'Y-C ℃太', Home: derive(YahooCHome, { rootClass: 'u-b' }) },
+  { id: 'yahoo-c-frac', name: 'Y-C 約分℃', Home: derive(YahooCHome, { rootClass: 'u-frac' }) },
   { id: 'yahoo-c-sw', name: 'Y-C+切替', Home: derive(YahooCHome, { bigSwitch: true }) },
   { id: 'tenki-a', name: 'T-A', Home: TenkiAHome },
   { id: 'tenki-a-sw', name: 'T-A+切替', Home: derive(TenkiAHome, { bigSwitch: true }) },

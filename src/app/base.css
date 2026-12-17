@@ -30,11 +30,10 @@ body { font-family: system-ui, 'Noto Sans JP', sans-serif; font-feature-settings
 .gear-btn { background: none; border: 0; padding: 6px; color: inherit; opacity: 0.75; cursor: pointer; display: inline-flex; }
 .now-line { font-size: 14px; color: var(--sub, inherit); font-variant-numeric: tabular-nums; }
 .now-line small { font-size: 11px; opacity: 0.75; margin-left: 8px; }
-.pair-unit { font-size: var(--unit-size, 0.5em); font-weight: var(--unit-weight, 300); }
-.u-l { --unit-size: 0.64em; }
-.u-s { --unit-size: 0.4em; }
-.u-b { --unit-weight: 500; }
-.mode-switch { display: flex; margin: 22px auto 4px; width: calc(100% - 48px); max-width: 360px; border: 2px solid var(--text, #333); border-radius: 16px; overflow: hidden; }
+.pair-unit { font-size: 0.5em; font-weight: 500; }
+.pair-unit-frac { display: none; }
+.u-frac .pair-unit-frac { display: inline; }
+.mode-switch { display: flex; margin: 76px auto 4px; width: calc(100% - 48px); max-width: 360px; border: 2px solid var(--text, #333); border-radius: 16px; overflow: hidden; }
 .mode-switch button { flex: 1; padding: 14px 0; border: 0; border-right: 2px solid var(--text, #333); background: transparent; color: var(--text, #333); font: inherit; font-size: 20px; font-weight: 700; }
 .mode-switch button:last-child { border-right: 0; }
 .mode-switch button[aria-pressed='true'] { background: var(--text, #333); color: var(--bg, #fff); }

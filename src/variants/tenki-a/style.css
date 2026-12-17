@@ -14,8 +14,7 @@
 .v-tenki .mode-toggle button[aria-pressed='true'] { color: var(--text); font-weight: 700; border-bottom: 2px solid var(--accent); }
 .ta-card { background: var(--card); margin: 10px 10px 0; border-radius: 8px; padding: 14px 12px; }
 .ta-hero { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 20px 12px 14px; }
-.ta-lab { font-size: 13px; color: var(--sub); }
-.ta-lab b { color: var(--text); font-size: 16px; }
+.ta-lab { font-size: 14px; color: var(--sub); }
 .ta-cond { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; }
 .ta-pair { font-size: 68px; font-weight: 700; line-height: 1.1; margin: 4px 0; }
 .ta-tom { align-self: stretch; display: grid; grid-template-columns: auto 30px 1fr auto; align-items: center; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; }

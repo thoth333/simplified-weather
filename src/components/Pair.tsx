@@ -36,9 +36,9 @@ export function Pair({ max, min, mode, className = '', style, explainable = true
   } else if (mode === 'fraction') {
     content = (
       <>
-        <span className="pair-max">{r.num}</span>
+        <span className="pair-max">{r.num}<span className="pair-unit pair-unit-frac">℃</span></span>
         <span className="pair-sep"> / </span>
-        <span className="pair-min">{r.den}</span>
+        <span className="pair-min">{r.den}<span className="pair-unit pair-unit-frac">℃</span></span>
       </>
     );
   } else {

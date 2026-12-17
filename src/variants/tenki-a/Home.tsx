@@ -3,7 +3,7 @@ import { GearButton, PlaceButton } from '../../components/HeaderControls';
 import { Icon } from '../../components/Icon';
 import { ModeSwitch } from '../../components/ModeSwitch';
 import { Pair } from '../../components/Pair';
-import { formatDay, formatPop } from '../../core/format';
+import { formatDay, formatLongDay, formatPop } from '../../core/format';
 import { buildModel, hourText } from '../model';
 import type { HomeProps } from '../types';
 import './style.css';
@@ -21,7 +21,7 @@ export function TenkiAHome({ place, forecast, mode, onModeChange, rootClass = ''
       </header>
       <section className="ta-card ta-hero">
         <div className="ta-lab">
-          今日 <b>{formatDay(m.today.date)}</b>
+          {formatLongDay(m.today.date)}
         </div>
         <Pair max={m.today.max} min={m.today.min} mode={mode} className="ta-pair" />
         <div className="ta-cond">
