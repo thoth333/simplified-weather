@@ -25,3 +25,4 @@
 .yc-wq { color: var(--sub); width: 3em; text-align: right; }
 .yc-hours { scrollbar-width: none; }
 .yc-hours::-webkit-scrollbar { display: none; }
+.yc-wq, .yb-dq { color: var(--accent); }
