@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from 'react';
-import { explain, formatPair, type Mode } from '../core/simplify';
+import { explain, reduce, toDecimal, type Mode } from '../core/simplify';
 
 interface Props {
   max: number;
@@ -7,23 +7,38 @@ interface Props {
   mode: Mode;
   className?: string;
   style?: CSSProperties;
-  /** tap to see the calculation (prototype, undecided whether to keep) */
+  /** tap to see the original temperatures and the steps (prototype, may be dropped) */
   explainable?: boolean;
 }
 
-/** "3 / 2" or "1.5". Tapping reveals the original temperatures and the steps. */
-export function Pair({ max, min, mode, className, style, explainable = true }: Props) {
+/**
+ * "3 / 2" (fraction) or "1.5" (decimal), as separate spans so a variant can
+ * color the max and min sides. Tapping toggles the original values / steps.
+ */
+export function Pair({ max, min, mode, className = '', style, explainable = true }: Props) {
   const [open, setOpen] = useState(false);
-  const text = formatPair(max, min, mode);
-  const steps = mode === 'fraction' ? explain(max, min) : null;
-  const detail = steps ?? `${Math.round(max)} / ${Math.round(min)}`;
+  const r = reduce(max, min);
+  const handlers = explainable
+    ? { onClick: () => setOpen((o) => !o), role: 'button' as const, tabIndex: 0 }
+    : {};
+  let content;
+  if (open) {
+    const steps = mode === 'fraction' ? explain(max, min) : null;
+    content = <span className="pair-detail">{steps ?? `${r.max} / ${r.min}`}</span>;
+  } else if (mode === 'fraction') {
+    content = (
+      <>
+        <span className="pair-max">{r.num}</span>
+        <span className="pair-sep"> / </span>
+        <span className="pair-min">{r.den}</span>
+      </>
+    );
+  } else {
+    content = <span className="pair-dec">{toDecimal(max, min).text}</span>;
+  }
   return (
-    <span
-      className={className}
-      style={{ cursor: explainable ? 'pointer' : undefined, ...style }}
-      onClick={explainable ? () => setOpen((o) => !o) : undefined}
-    >
-      {open ? detail : text}
+    <span className={`pair ${className}`} style={style} {...handlers}>
+      {content}
     </span>
   );
 }

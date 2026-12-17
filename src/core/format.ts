@@ -17,3 +17,13 @@ export function formatDay(date: string): string {
 export function hourOf(time: string): number {
   return Number(time.slice(11, 13));
 }
+
+/** "12月17日(木)" */
+export function formatLongDay(date: string): string {
+  const p = parseDate(date);
+  return `${p.month}月${p.day}日(${p.weekday})`;
+}
+
+export function formatPop(p: number | null): string {
+  return p == null ? '--' : `${p}%`;
+}

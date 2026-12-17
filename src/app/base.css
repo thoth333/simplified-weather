@@ -6,3 +6,22 @@ body { -webkit-text-size-adjust: 100%; }
   display: flex; gap: 4px; padding: 4px;
   background: rgba(0, 0, 0, 0.7); border-radius: 6px; font-size: 12px;
 }
+
+body { font-family: system-ui, 'Noto Sans JP', sans-serif; font-feature-settings: 'palt'; }
+.icon { display: block; flex: none; }
+.ic-sun-fill { fill: var(--ic-sun, #f59e0b); }
+.ic-sun-stroke { stroke: var(--ic-sun, #f59e0b); }
+.ic-moon-fill { fill: var(--ic-moon, #f2c744); }
+.ic-cloud-fill { fill: var(--ic-cloud, #b4bac3); }
+.ic-rain-stroke { stroke: var(--ic-rain, #3b82f6); }
+.ic-snow-fill { fill: var(--ic-rain, #3b82f6); }
+.ic-bolt-fill { fill: var(--ic-sun, #f59e0b); }
+.pair { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pair-max { color: var(--max, inherit); }
+.pair-min { color: var(--min, inherit); }
+.pair-sep { color: var(--sep, inherit); }
+.pair-detail { font-size: 0.5em; font-weight: 400; color: var(--sub, inherit); }
+.mode-toggle { display: inline-flex; }
+.mode-toggle button { font: inherit; border: 0; background: none; color: inherit; padding: 4px 10px; }
+.dev-gallery { display: flex; gap: 12px; align-items: flex-start; width: max-content; padding: 8px; background: #888; }
+.dev-frame { width: 390px; flex: none; overflow: hidden; }

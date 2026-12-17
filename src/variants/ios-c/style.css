@@ -1,0 +1,8 @@
+.v-ios.ic { --bg: #0b0c0f; --text: #f2f2f2; --sub: #8d9199; --line: #23252b; --max: #fff; --min: #8d9199; --sep: #555; padding: 0 20px; }
+.ic-top { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; color: var(--sub); }
+.ic-pair { display: block; font-size: 96px; font-weight: 200; line-height: 1.1; margin-top: 36px; }
+.ic-label { color: var(--sub); font-size: 17px; margin-bottom: 36px; }
+.ic-list { list-style: none; margin: 0; padding: 0; }
+.ic-list li { display: grid; grid-template-columns: 5.5em 1fr auto 3.2em; gap: 8px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 16px; align-items: baseline; }
+.ic-l { color: var(--sub); font-size: 13px; }
+.ic-q { color: var(--sub); text-align: right; font-size: 13px; }

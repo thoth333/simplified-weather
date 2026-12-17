@@ -1,0 +1,50 @@
+import { Icon } from '../../components/Icon';
+import { ModeToggle } from '../../components/ModeToggle';
+import { Pair } from '../../components/Pair';
+import { formatDay, formatLongDay, formatPop, hourOf } from '../../core/format';
+import { buildModel } from '../model';
+import type { HomeProps } from '../types';
+import './style.css';
+
+/** tenki.jp colors; one large hero card, everything else compact. */
+export function TenkiBHome({ place, forecast, mode, onModeChange }: HomeProps) {
+  const m = buildModel(forecast);
+  return (
+    <div className="v-tenki tb">
+      <header className="tb-head">
+        <span>{place.name}</span>
+        <ModeToggle mode={mode} onChange={onModeChange} />
+      </header>
+      <section className="tb-hero">
+        <div className="tb-date">{formatLongDay(m.today.date)}</div>
+        <Pair max={m.today.max} min={m.today.min} mode={mode} className="tb-pair" />
+        <div className="tb-cond">
+          <Icon kind={m.today.icon} night={m.night} size={36} />
+          <span>{m.today.label}</span>
+          <span className="tb-pop">降水 {formatPop(m.today.precipProbability)}</span>
+        </div>
+      </section>
+      <section className="tb-sec">
+        <div className="tb-hours">
+          {m.hours.slice(0, 10).map((h) => (
+            <div key={h.time}>
+              <span>{hourOf(h.time)}時</span>
+              <b>{Math.round(h.temperature)}℃</b>
+              <em>{formatPop(h.precipProbability)}</em>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="tb-sec">
+        {m.days.slice(1).map((d) => (
+          <div key={d.date} className="tb-row">
+            <span>{formatDay(d.date)}</span>
+            <Icon kind={d.icon} size={28} />
+            <Pair max={d.max} min={d.min} mode={mode} className="tb-rp" />
+            <span className="tb-rq">{formatPop(d.precipProbability)}</span>
+          </div>
+        ))}
+      </section>
+    </div>
+  );
+}

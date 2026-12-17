@@ -1,0 +1,17 @@
+.yc-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px 0; }
+.yc-place { font-size: 15px; color: var(--sub); }
+.yc .mode-toggle button { font-size: 13px; color: var(--sub); }
+.yc .mode-toggle button[aria-pressed='true'] { color: var(--accent); font-weight: 700; }
+.yc-hero { text-align: center; padding: 32px 16px 20px; }
+.yc-date { font-size: 14px; color: var(--sub); }
+.yc-pair { display: block; font-size: 64px; font-weight: 700; line-height: 1.15; margin: 6px 0; }
+.yc-cond { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 16px; }
+.yc-now { color: var(--sub); font-size: 14px; margin-left: 6px; }
+.yc-hours { list-style: none; margin: 0; padding: 12px 8px; display: flex; overflow-x: auto; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.yc-hours li { flex: none; width: 56px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; }
+.yc-week { list-style: none; margin: 0; padding: 0 16px; }
+.yc-week li { display: grid; grid-template-columns: 5.5em 32px 1fr auto; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.yc-wp { font-size: 20px; font-weight: 700; }
+.yc-wq { color: var(--sub); width: 3em; text-align: right; }
+.yc-hours { scrollbar-width: none; }
+.yc-hours::-webkit-scrollbar { display: none; }

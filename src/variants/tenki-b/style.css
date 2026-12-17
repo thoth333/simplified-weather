@@ -1,0 +1,18 @@
+.tb-head { background: var(--head); color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 14px; font-weight: 700; font-size: 17px; }
+.tb .mode-toggle button { color: #fff; opacity: 0.7; font-size: 13px; }
+.tb .mode-toggle button[aria-pressed='true'] { opacity: 1; font-weight: 700; }
+.tb-hero { background: var(--card); padding: 22px 16px 18px; text-align: center; }
+.tb-date { color: var(--sub); font-size: 14px; }
+.tb-pair { display: block; font-size: 76px; font-weight: 700; line-height: 1.1; margin: 4px 0 8px; }
+.tb-cond { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; }
+.tb-pop { color: var(--accent); font-weight: 400; font-size: 14px; margin-left: 8px; }
+.tb-sec { background: var(--card); margin-top: 8px; padding: 6px 14px; }
+.tb-hours { display: flex; overflow-x: auto; gap: 18px; padding: 8px 0; scrollbar-width: none; }
+.tb-hours::-webkit-scrollbar { display: none; }
+.tb-hours div { flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; }
+.tb-hours span { color: var(--sub); }
+.tb-hours em { font-style: normal; color: var(--accent); font-size: 12px; }
+.tb-row { display: grid; grid-template-columns: 6em 32px 1fr auto; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.tb-row:last-child { border-bottom: 0; }
+.tb-rp { font-size: 20px; font-weight: 700; text-align: center; }
+.tb-rq { color: var(--accent); width: 3em; text-align: right; }

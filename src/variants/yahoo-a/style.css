@@ -1,0 +1,29 @@
+.v-yahoo {
+  --bg: #fff; --band: #e5eef7; --text: #222; --sub: #6b7480; --line: #d3dce8; --accent: #2255aa;
+  --max: #fd3102; --min: #0a38e4; --sep: #8a929c;
+  --ic-sun: #f7931e; --ic-cloud: #b8bec8; --ic-rain: #2f6fe0; --ic-moon: #f2b705;
+  background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.4;
+}
+[data-theme='dark'] .v-yahoo {
+  --bg: #13171d; --band: #1d2733; --text: #e6e9ee; --sub: #98a2b0; --line: #2c3745; --accent: #7aa2ff;
+  --max: #ff6b4a; --min: #6c95ff; --sep: #6f7a89; --ic-cloud: #8b93a0; --ic-rain: #5b8cff;
+}
+.ya-place { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; font-size: 18px; font-weight: 700; border-bottom: 2px solid var(--accent); background: var(--band); }
+.ya .mode-toggle button { font-size: 13px; color: var(--accent); border: 1px solid var(--accent); }
+.ya .mode-toggle button:first-child { border-radius: 3px 0 0 3px; }
+.ya .mode-toggle button:last-child { border-radius: 0 3px 3px 0; border-left: 0; }
+.ya .mode-toggle button[aria-pressed='true'] { background: var(--accent); color: var(--bg); }
+.ya-band { background: var(--band); padding: 8px 14px; font-weight: 700; font-size: 15px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 12px; }
+.ya-today { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 12px 14px; }
+.ya-label { font-size: 17px; font-weight: 700; }
+.ya-pair { font-size: 34px; font-weight: 700; }
+.ya-table { width: calc(100% - 28px); margin: 0 14px; border-collapse: collapse; text-align: center; font-size: 14px; }
+.ya-table th, .ya-table td { border: 1px solid var(--line); padding: 7px 2px; }
+.ya-table th { background: var(--band); width: 14%; font-weight: 700; }
+.ya-week { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ya-week tr { border-bottom: 1px solid var(--line); }
+.ya-week th { text-align: left; padding: 8px 14px; font-weight: 400; width: 26%; }
+.ya-week td { padding: 6px 4px; }
+.ya-wl { color: var(--sub); font-size: 12px; }
+.ya-wp { font-weight: 700; font-size: 18px; text-align: right; }
+.ya-wq { text-align: right; padding-right: 14px !important; color: var(--sub); width: 14%; }
