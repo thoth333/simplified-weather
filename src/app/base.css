@@ -43,3 +43,6 @@ html.u-frac .pair-unit-frac, .u-frac .pair-unit-frac { display: inline; }
 /* today block lowered to between the top and the center of the screen */
 .hero-low .tb-hero { padding-top: 15vh; }
 .hero-low .mode-switch { margin-top: 9vh; }
+/* extra distance between the hero/switch and the hourly block */
+.gap-sw .mode-switch { margin-top: 12vh; margin-bottom: 6vh; }
+.gap-2x .tb-hero { padding-bottom: 12vh; }
