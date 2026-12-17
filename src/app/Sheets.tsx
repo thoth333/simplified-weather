@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ModeToggle } from '../components/ModeToggle';
 import type { Mode } from '../core/simplify';
 import { searchPlaces, type Place } from '../data/openMeteo';
+import { variants } from '../variants/registry';
 
 function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
   return (
@@ -125,17 +126,29 @@ export function PlaceSheet({ current, saved, onSelect, onRemove, onClose }: Plac
 interface SettingsSheetProps {
   mode: Mode;
   onModeChange: (m: Mode) => void;
+  variant: string;
+  onVariantChange: (id: string) => void;
   onClose: () => void;
 }
 
-export function SettingsSheet({ mode, onModeChange, onClose }: SettingsSheetProps) {
+export function SettingsSheet({ mode, onModeChange, variant, onVariantChange, onClose }: SettingsSheetProps) {
   return (
     <Sheet title="設定" onClose={onClose}>
       <div className="sheet-field">
         <span>気温の表示</span>
         <ModeToggle mode={mode} onChange={onModeChange} className="sheet-toggle" />
       </div>
-      <p className="sheet-note">約分: 最高 / 最低 を約分して表示します(例 9 / 6 は 3 / 2)。小数: 最高 ÷ 最低 を小数で表示します(例 1.5)。</p>
+      <p className="sheet-note">約分: 最高 / 最低 を約分して表示します(例 9 / 6 は 3 / 2)。小数: 最高 ÷ 最低 を小数で表示します(例 1.5)。通常: 約分せずに最高 / 最低をそのまま表示します(例 9° / 6°)。</p>
+      <div className="sheet-field">
+        <span>デザイン案(仮)</span>
+      </div>
+      <div className="variant-pick">
+        {variants.map((v) => (
+          <button key={v.id} type="button" aria-pressed={v.id === variant} onClick={() => onVariantChange(v.id)}>
+            {v.name}
+          </button>
+        ))}
+      </div>
     </Sheet>
   );
 }

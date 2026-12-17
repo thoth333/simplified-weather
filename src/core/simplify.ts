@@ -70,12 +70,14 @@ export function toDecimal(maxTemp: number, minTemp: number): Decimal {
   return { kind: 'number', text: `${negative ? '-' : ''}${q.toFixed(1)}` };
 }
 
-export type Mode = 'fraction' | 'decimal';
+/** normal = the plain max / min without reducing */
+export type Mode = 'fraction' | 'decimal' | 'normal';
 
 /** Text such as "3 / 2" or "1.5". */
 export function formatPair(maxTemp: number, minTemp: number, mode: Mode): string {
   if (mode === 'decimal') return toDecimal(maxTemp, minTemp).text;
   const r = reduce(maxTemp, minTemp);
+  if (mode === 'normal') return `${r.max} / ${r.min}`;
   return `${r.num} / ${r.den}`;
 }
 

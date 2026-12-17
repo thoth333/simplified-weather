@@ -18,13 +18,21 @@ interface Props {
 export function Pair({ max, min, mode, className = '', style, explainable = true }: Props) {
   const [open, setOpen] = useState(false);
   const r = reduce(max, min);
-  const handlers = explainable
+  const handlers = explainable && mode !== 'normal'
     ? { onClick: () => setOpen((o) => !o), role: 'button' as const, tabIndex: 0 }
     : {};
   let content;
   if (open) {
     const steps = mode === 'fraction' ? explain(max, min) : null;
     content = <span className="pair-detail">{steps ?? `${r.max} / ${r.min}`}</span>;
+  } else if (mode === 'normal') {
+    content = (
+      <>
+        <span className="pair-max">{r.max}°</span>
+        <span className="pair-sep"> / </span>
+        <span className="pair-min">{r.min}°</span>
+      </>
+    );
   } else if (mode === 'fraction') {
     content = (
       <>

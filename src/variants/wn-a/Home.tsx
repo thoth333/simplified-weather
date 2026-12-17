@@ -31,7 +31,6 @@ export function WnAHome({ place, forecast, mode }: HomeProps) {
           <span>{forecast.current.label}</span>
           <b>{forecast.current.temperature.toFixed(1)}</b>
           <small>℃</small>
-          {forecast.current.station && <em className="wa-st">アメダス {forecast.current.station}</em>}
         </div>
       </section>
       <section className="wa-card">

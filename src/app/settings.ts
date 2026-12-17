@@ -5,12 +5,14 @@ const KEY = 'simplified-weather.settings.v1';
 
 export interface Settings {
   mode: Mode;
+  /** temporary: chosen design variant id (for comparing on the device) */
+  variant: string;
   /** 'system' follows the OS */
   theme: 'system' | 'light' | 'dark';
 }
 
 // Dark mode is postponed: light only until the light designs are settled.
-const DEFAULTS: Settings = { mode: 'fraction', theme: 'light' };
+const DEFAULTS: Settings = { mode: 'fraction', theme: 'light', variant: 'yahoo-a' };
 
 function load(): Settings {
   try {

@@ -13,10 +13,10 @@ export function App() {
   const devTheme = devParams?.get('theme');
   const resolved = useResolvedTheme(settings.theme);
   const theme = devTheme === 'dark' || devTheme === 'light' ? devTheme : resolved;
-  const [variantId, setVariantId] = useState(devParams?.get('v') ?? variants[0]!.id);
   const places = usePlaces();
   const state = useForecast(places.current);
   const [sheet, setSheet] = useState<'places' | 'settings' | null>(null);
+  const variantId = devParams?.get('v') ?? settings.variant;
   const variant = variants.find((v) => v.id === variantId) ?? variants[0]!;
   const ui = useMemo(
     () => ({ openPlaces: () => setSheet('places'), openSettings: () => setSheet('settings') }),
@@ -31,7 +31,7 @@ export function App() {
       {import.meta.env.DEV && (
         <div className="dev-switcher">
           {variants.map((v) => (
-            <button key={v.id} disabled={v.id === variant.id} onClick={() => setVariantId(v.id)}>
+            <button key={v.id} disabled={v.id === variant.id} onClick={() => update({ variant: v.id })}>
               {v.name}
             </button>
           ))}
@@ -68,7 +68,12 @@ export function App() {
         />
       )}
       {sheet === 'settings' && (
-        <SettingsSheet mode={settings.mode} onModeChange={(mode) => update({ mode })} onClose={() => setSheet(null)} />
+        <SettingsSheet
+          mode={settings.mode}
+          onModeChange={(mode) => update({ mode })}
+          variant={variant.id}
+          onVariantChange={(v) => update({ variant: v })}
+          onClose={() => setSheet(null)} />
       )}
     </UiContext.Provider>
   );

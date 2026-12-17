@@ -21,10 +21,10 @@ export function YahooBHome({ place, forecast, mode }: HomeProps) {
       <div className="yb-hero">
         <div className="yb-hdate">{formatLongDay(m.today.date)}</div>
         <div className="yb-cells">
-          {mode === 'fraction' ? (
+          {mode !== 'decimal' ? (
             <>
-              <div className="yb-cell yb-max">{r.num}</div>
-              <div className="yb-cell yb-min">{r.den}</div>
+              <div className="yb-cell yb-max">{mode === 'normal' ? `${r.max}°` : r.num}</div>
+              <div className="yb-cell yb-min">{mode === 'normal' ? `${r.min}°` : r.den}</div>
             </>
           ) : (
             <div className="yb-cell yb-dec">{toDecimal(m.today.max, m.today.min).text}</div>

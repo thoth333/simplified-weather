@@ -28,6 +28,7 @@ describe('shared cases', () => {
     it(`${c.max} / ${c.min}`, () => {
       expect(formatPair(c.max, c.min, 'fraction')).toBe(c.fraction);
       expect(formatPair(c.max, c.min, 'decimal')).toBe(c.decimal);
+      expect(formatPair(c.max, c.min, 'normal')).toBe(`${reduce(c.max, c.min).max} / ${reduce(c.max, c.min).min}`);
       expect(reduce(c.max, c.min).divisor).toBe(c.divisor);
     });
   }
