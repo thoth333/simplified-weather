@@ -12,12 +12,12 @@ const derive = (Base: ComponentType<HomeProps>, extra: Partial<HomeProps>): Comp
   };
 
 export const variants: Variant[] = [
+  { id: 'tenki-b', name: 'T-B', Home: TenkiBHome },
+  { id: 'tenki-b-sw', name: 'T-B+切替', Home: derive(TenkiBHome, { bigSwitch: true }) },
+  { id: 'tenki-b-sw2', name: 'T-B+切替下', Home: derive(TenkiBHome, { bigSwitch: true, rootClass: 'sw-low' }) },
   { id: 'yahoo-c', name: 'Y-C', Home: YahooCHome },
-  { id: 'yahoo-c-frac', name: 'Y-C 約分℃', Home: derive(YahooCHome, { rootClass: 'u-frac' }) },
   { id: 'yahoo-c-sw', name: 'Y-C+切替', Home: derive(YahooCHome, { bigSwitch: true }) },
   { id: 'tenki-a', name: 'T-A', Home: TenkiAHome },
   { id: 'tenki-a-sw', name: 'T-A+切替', Home: derive(TenkiAHome, { bigSwitch: true }) },
-  { id: 'tenki-b', name: 'T-B', Home: TenkiBHome },
-  { id: 'tenki-b-sw', name: 'T-B+切替', Home: derive(TenkiBHome, { bigSwitch: true }) },
   { id: 'baseline', name: 'base', Home: BaselineHome },
 ];

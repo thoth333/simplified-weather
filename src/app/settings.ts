@@ -7,12 +7,14 @@ export interface Settings {
   mode: Mode;
   /** temporary: chosen design variant id (for comparing on the device) */
   variant: string;
+  /** keep the ℃ unit on reduced pairs (undecided: kept on while designing) */
+  fractionUnit: boolean;
   /** 'system' follows the OS */
   theme: 'system' | 'light' | 'dark';
 }
 
 // Dark mode is postponed: light only until the light designs are settled.
-const DEFAULTS: Settings = { mode: 'fraction', theme: 'light', variant: 'yahoo-c' };
+const DEFAULTS: Settings = { mode: 'fraction', theme: 'light', variant: 'tenki-b', fractionUnit: true };
 
 function load(): Settings {
   try {

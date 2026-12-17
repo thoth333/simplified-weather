@@ -126,12 +126,14 @@ export function PlaceSheet({ current, saved, onSelect, onRemove, onClose }: Plac
 interface SettingsSheetProps {
   mode: Mode;
   onModeChange: (m: Mode) => void;
+  fractionUnit: boolean;
+  onFractionUnitChange: (v: boolean) => void;
   variant: string;
   onVariantChange: (id: string) => void;
   onClose: () => void;
 }
 
-export function SettingsSheet({ mode, onModeChange, variant, onVariantChange, onClose }: SettingsSheetProps) {
+export function SettingsSheet({ mode, onModeChange, fractionUnit, onFractionUnitChange, variant, onVariantChange, onClose }: SettingsSheetProps) {
   return (
     <Sheet title="設定" onClose={onClose}>
       <div className="sheet-field">
@@ -139,6 +141,10 @@ export function SettingsSheet({ mode, onModeChange, variant, onVariantChange, on
         <ModeToggle mode={mode} onChange={onModeChange} className="sheet-toggle" />
       </div>
       <p className="sheet-note">約分: 最高 / 最低 を約分して表示します(例 9 / 6 は 3 / 2)。小数: 最高 ÷ 最低 を小数で表示します(例 1.5)。通常: 約分せずに最高 / 最低をそのまま表示します(例 9℃ / 6℃)。</p>
+      <label className="sheet-field">
+        <span>約分のときも ℃ を付ける</span>
+        <input type="checkbox" checked={fractionUnit} onChange={(e) => onFractionUnitChange(e.target.checked)} />
+      </label>
       <div className="sheet-field">
         <span>デザイン案(仮)</span>
       </div>

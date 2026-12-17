@@ -6,6 +6,8 @@ import { Pair } from '../../components/Pair';
 import { formatDay, formatLongDay, formatPop } from '../../core/format';
 import { buildModel, hourText } from '../model';
 import type { HomeProps } from '../types';
+import '../tenki-a/style.css';
+import '../yahoo-c/style.css';
 import './style.css';
 
 /** tenki.jp colors; one large hero card, everything else compact. */
@@ -13,10 +15,10 @@ export function TenkiBHome({ place, forecast, mode, onModeChange, rootClass = ''
   const m = buildModel(forecast);
   return (
     <div className={`v-tenki tb ${rootClass}`}>
-      <header className="tb-head">
-        <span><PlaceButton name={place.name} /></span>
+      <div className="yc-top">
+        <span className="yc-place"><PlaceButton name={place.name} /></span>
         <GearButton />
-      </header>
+      </div>
       <section className="tb-hero">
         <div className="tb-date">{formatLongDay(m.today.date)}</div>
         <Pair max={m.today.max} min={m.today.min} mode={mode} className="tb-pair" />

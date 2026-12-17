@@ -25,6 +25,7 @@ export function App() {
   const gallery = devParams?.get('gallery');
 
   document.documentElement.dataset.theme = theme;
+  document.documentElement.classList.toggle('u-frac', settings.fractionUnit);
 
   return (
     <UiContext.Provider value={ui}>
@@ -71,6 +72,8 @@ export function App() {
         <SettingsSheet
           mode={settings.mode}
           onModeChange={(mode) => update({ mode })}
+          fractionUnit={settings.fractionUnit}
+          onFractionUnitChange={(fractionUnit) => update({ fractionUnit })}
           variant={variant.id}
           onVariantChange={(v) => update({ variant: v })}
           onClose={() => setSheet(null)} />
