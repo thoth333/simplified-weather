@@ -1,5 +1,7 @@
 package dev.thwth.simplifiedweather;
 
+import android.graphics.Color;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import androidx.core.graphics.Insets;
@@ -25,5 +27,12 @@ public class MainActivity extends BridgeActivity {
         WindowCompat.getInsetsController(getWindow(), content).setAppearanceLightStatusBars(true);
         WindowCompat.getInsetsController(getWindow(), content).setAppearanceLightNavigationBars(true);
         getWindow().getDecorView().setBackgroundColor(0xFFFFFFFF);
+        // same color as the page so the bars do not look darker
+        getWindow().setStatusBarColor(Color.WHITE);
+        getWindow().setNavigationBarColor(Color.WHITE);
+        if (Build.VERSION.SDK_INT >= 29) {
+            getWindow().setStatusBarContrastEnforced(false);
+            getWindow().setNavigationBarContrastEnforced(false);
+        }
     }
 }
