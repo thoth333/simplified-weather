@@ -1,0 +1,36 @@
+body { margin: 0; background: #fff; font-family: system-ui, 'Noto Sans JP', sans-serif; color: #222; }
+.wg-page { padding: 8px; --text: #222; --bg: #fff; --sub: #777; --accent: #0061ca; --max: #f43f51; --min: #578cda; --sep: #aaa; --line: #e3e3e3;
+  --ic-sun: #e8552b; --ic-cloud: #c3c8cf; --ic-rain: #2f78d6; --ic-moon: #e8b90f; }
+.wg-page h1 { font-size: 18px; margin: 4px 0; }
+.wg-page h2 { font-size: 14px; margin: 18px 0 6px; }
+.wg-note { font-size: 12px; color: var(--sub); }
+.wg-wall { background: #9fb4cc; padding: 8px; border-radius: 12px; width: max-content; max-width: 100%; box-sizing: border-box; }
+.wg-box { background: #fff; border-radius: 22px; overflow: hidden; box-sizing: border-box; padding: 12px 14px; }
+.wg { height: 100%; display: flex; flex-direction: column; font-size: 12px; }
+.wg-sub { color: var(--sub); font-size: 12px; }
+.wg-bold { font-weight: 700; font-size: 14px; }
+.wg-pop { color: var(--accent); }
+.wg-pair { font-weight: 700; line-height: 1.1; }
+.wg-row { display: flex; justify-content: space-between; align-items: center; }
+.wg-right { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.wg-c { text-align: center; }
+.wg-center { display: flex; justify-content: center; align-items: center; gap: 6px; font-size: 14px; }
+.s1, .s2 { justify-content: space-between; align-items: center; text-align: center; }
+.s1 .wg-pair { font-size: 40px; }
+.s2 .wg-pair { font-size: 38px; align-self: center; }
+.s2 .wg-row { align-self: stretch; }
+.w1 { flex-direction: row; align-items: center; justify-content: space-between; }
+.w1 .wg-pair { font-size: 42px; }
+.w2 .wg-pair { font-size: 38px; }
+.w2 { justify-content: space-between; }
+.wg-hours { display: flex; justify-content: space-between; text-align: center; }
+.wg-hours div { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 13px; }
+.l1 .wg-pair { font-size: 46px; text-align: center; margin: 4px 0; }
+.l1 { gap: 6px; }
+.l1 .wg-sub:first-child { text-align: center; }
+.l2 { gap: 10px; justify-content: space-between; }
+.l2 .wg-pair { font-size: 40px; }
+.wg-days { display: flex; flex-direction: column; gap: 4px; }
+.wg-days div { display: grid; grid-template-columns: 4.6em 26px 1fr 3em; align-items: center; font-size: 13px; }
+.wg-dp { font-size: 17px; font-weight: 700; text-align: center; }
+.wg-days .wg-pop { text-align: right; }
