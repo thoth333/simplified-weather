@@ -1,5 +1,5 @@
 import { Icon } from '../../components/Icon';
-import { ModeToggle } from '../../components/ModeToggle';
+import { GearButton, PlaceButton } from '../../components/HeaderControls';
 import { Pair } from '../../components/Pair';
 import { formatDay, formatPop, hourOf } from '../../core/format';
 import { buildModel } from '../model';
@@ -7,7 +7,7 @@ import type { HomeProps } from '../types';
 import './style.css';
 
 /** tenki.jp-style: blue header, white cards on gray, today/tomorrow side by side. */
-export function TenkiAHome({ place, forecast, mode, onModeChange }: HomeProps) {
+export function TenkiAHome({ place, forecast, mode }: HomeProps) {
   const m = buildModel(forecast);
   const cols = [
     { label: '今日', d: m.today, night: m.night },
@@ -16,8 +16,8 @@ export function TenkiAHome({ place, forecast, mode, onModeChange }: HomeProps) {
   return (
     <div className="v-tenki ta">
       <header className="ta-head">
-        <span className="ta-pill">{place.name}</span>
-        <ModeToggle mode={mode} onChange={onModeChange} />
+        <span className="ta-pill"><PlaceButton name={place.name} /></span>
+        <GearButton />
       </header>
       <section className="ta-card ta-two">
         {cols.map(({ label, d, night }) => (

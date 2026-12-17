@@ -68,3 +68,32 @@ describe('searchPlaces', () => {
     expect(await searchPlaces('  ', f)).toEqual([]);
   });
 });
+
+describe('searchPlaces suffix fallback', () => {
+  it('also tries 市 and 区 for a bare name and merges without duplicates', async () => {
+    const seen: string[] = [];
+    const f = (async (url: string) => {
+      const name = new URL(url).searchParams.get('name')!;
+      seen.push(name);
+      if (name === '大阪市')
+        return json({ results: [{ name: '大阪市', latitude: 34.69, longitude: 135.5, country_code: 'JP', admin1: '大阪府' }] });
+      return json({});
+    }) as unknown as typeof fetch;
+    const r = await searchPlaces('大阪', f);
+    expect(seen.sort()).toEqual(['大阪', '大阪区', '大阪市']);
+    expect(r.map((p) => p.name)).toEqual(['大阪市']);
+  });
+  it('does not append a suffix when one is already present', async () => {
+    const seen: string[] = [];
+    const f = (async (url: string) => {
+      seen.push(new URL(url).searchParams.get('name')!);
+      return json({});
+    }) as unknown as typeof fetch;
+    await searchPlaces('新宿区', f);
+    expect(seen).toEqual(['新宿区']);
+  });
+  it('throws when every request fails', async () => {
+    const f = (async () => json({}, false)) as unknown as typeof fetch;
+    await expect(searchPlaces('大阪', f)).rejects.toThrow();
+  });
+});

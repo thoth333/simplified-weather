@@ -5,7 +5,7 @@
 .yb-row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 14px; }
 .yb-label { font-size: 17px; font-weight: 700; }
 .yb-cells { display: flex; }
-.yb-cell { min-width: 84px; text-align: center; font-size: 34px; font-weight: 700; padding: 10px 8px 8px; border-top: 4px solid; background: color-mix(in srgb, var(--band) 60%, var(--bg)); }
+.yb-cell { min-width: 84px; text-align: center; font-size: 34px; font-weight: 700; padding: 10px 8px 8px; border-top: 4px solid; background: var(--cell); }
 .yb-max { color: var(--max); border-color: var(--max); }
 .yb-min { color: var(--min); border-color: var(--min); }
 .yb-dec { min-width: 168px; color: var(--text); border-color: var(--accent); }

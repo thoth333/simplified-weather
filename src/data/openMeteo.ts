@@ -109,12 +109,32 @@ export async function fetchForecast(
   };
 }
 
-/** Search places in Japan by name. */
+/**
+ * Search places in Japan by name.
+ * The geocoder needs full names ("札幌" finds nothing, "札幌市" does), so a bare
+ * name is also tried with 市 and 区 appended and the results are merged.
+ */
 export async function searchPlaces(query: string, fetchImpl: Fetch = fetch): Promise<Place[]> {
   const q = query.trim();
   if (!q) return [];
+  const queries = /[市区町村郡都道府県]$/.test(q) ? [q] : [q, `${q}市`, `${q}区`];
+  const batches = await Promise.all(queries.map((name) => searchOnce(name, fetchImpl).catch(() => null)));
+  if (batches.every((b) => b === null)) throw new Error('place search failed');
+  const seen = new Set<string>();
+  const out: Place[] = [];
+  for (const place of batches.flatMap((b) => b ?? [])) {
+    const key = `${place.latitude.toFixed(3)},${place.longitude.toFixed(3)}`;
+    if (!seen.has(key)) {
+      seen.add(key);
+      out.push(place);
+    }
+  }
+  return out;
+}
+
+async function searchOnce(name: string, fetchImpl: Fetch): Promise<Place[]> {
   // The API's countryCode filter is not reliable, so filter on our side.
-  const params = new URLSearchParams({ name: q, language: 'ja', count: '30' });
+  const params = new URLSearchParams({ name, language: 'ja', count: '30' });
   const json = await getJson(`${GEOCODING_URL}?${params}`, fetchImpl);
   const results: any[] = json.results ?? [];
   return results

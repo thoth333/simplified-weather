@@ -1,5 +1,5 @@
 import { Icon } from '../../components/Icon';
-import { ModeToggle } from '../../components/ModeToggle';
+import { GearButton, PlaceButton } from '../../components/HeaderControls';
 import { Pair } from '../../components/Pair';
 import { formatDay, formatLongDay, formatPop, hourOf } from '../../core/format';
 import { buildModel } from '../model';
@@ -7,13 +7,13 @@ import type { HomeProps } from '../types';
 import './style.css';
 
 /** tenki.jp colors; one large hero card, everything else compact. */
-export function TenkiBHome({ place, forecast, mode, onModeChange }: HomeProps) {
+export function TenkiBHome({ place, forecast, mode }: HomeProps) {
   const m = buildModel(forecast);
   return (
     <div className="v-tenki tb">
       <header className="tb-head">
-        <span>{place.name}</span>
-        <ModeToggle mode={mode} onChange={onModeChange} />
+        <span><PlaceButton name={place.name} /></span>
+        <GearButton />
       </header>
       <section className="tb-hero">
         <div className="tb-date">{formatLongDay(m.today.date)}</div>

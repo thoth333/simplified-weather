@@ -1,5 +1,5 @@
 .v-tenki {
-  --bg: #efefef; --card: #fff; --head: #0061ca; --text: #222; --sub: #777; --line: #e3e3e3; --accent: #0061ca;
+  --bg: #fff; --card: #fff; --head: #0061ca; --text: #222; --sub: #777; --line: #e3e3e3; --accent: #0061ca;
   --max: #f43f51; --min: #578cda; --sep: #aaa;
   --ic-sun: #e8552b; --ic-cloud: #c3c8cf; --ic-rain: #2f78d6; --ic-moon: #e8b90f;
   background: var(--bg); color: var(--text); min-height: 100vh;
@@ -12,7 +12,7 @@
 .ta-pill { background: var(--card); color: var(--text); font-weight: 700; padding: 7px 18px; border-radius: 999px; font-size: 15px; }
 .v-tenki .mode-toggle button { color: var(--sub); font-size: 13px; }
 .v-tenki .mode-toggle button[aria-pressed='true'] { color: var(--text); font-weight: 700; border-bottom: 2px solid var(--accent); }
-.ta-card { background: var(--card); margin: 10px 10px 0; border-radius: 8px; padding: 14px 12px; }
+.ta-card { background: var(--card); margin: 10px 10px 0; border: 1px solid var(--line); border-radius: 8px; padding: 14px 12px; }
 .ta-two { display: grid; grid-template-columns: 1fr 1fr; padding: 16px 0; }
 .ta-two .ta-col + .ta-col { border-left: 1px solid var(--line); }
 .ta-col { display: flex; flex-direction: column; align-items: center; gap: 6px; }

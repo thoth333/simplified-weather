@@ -25,3 +25,6 @@ body { font-family: system-ui, 'Noto Sans JP', sans-serif; font-feature-settings
 .mode-toggle button { font: inherit; border: 0; background: none; color: inherit; padding: 4px 10px; }
 .dev-gallery { display: flex; gap: 12px; align-items: flex-start; width: max-content; padding: 8px; background: #888; }
 .dev-frame { width: 390px; flex: none; overflow: hidden; }
+.place-btn { font: inherit; color: inherit; background: none; border: 0; padding: 0; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.place-btn svg { opacity: 0.55; }
+.gear-btn { background: none; border: 0; padding: 6px; color: inherit; opacity: 0.75; cursor: pointer; display: inline-flex; }

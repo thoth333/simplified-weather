@@ -1,4 +1,4 @@
-import { ModeToggle } from '../../components/ModeToggle';
+import { GearButton, PlaceButton } from '../../components/HeaderControls';
 import { Pair } from '../../components/Pair';
 import { formatDay, formatPop } from '../../core/format';
 import { buildModel } from '../model';
@@ -6,13 +6,13 @@ import type { HomeProps } from '../types';
 import './style.css';
 
 /** Near-black, type only: no icons, no cards. */
-export function IosCHome({ place, forecast, mode, onModeChange }: HomeProps) {
+export function IosCHome({ place, forecast, mode }: HomeProps) {
   const m = buildModel(forecast);
   return (
     <div className="v-ios ic">
       <div className="ic-top">
-        <span>{place.name}</span>
-        <ModeToggle mode={mode} onChange={onModeChange} />
+        <span><PlaceButton name={place.name} /></span>
+        <GearButton />
       </div>
       <Pair max={m.today.max} min={m.today.min} mode={mode} className="ic-pair" />
       <div className="ic-label">{m.today.label}</div>

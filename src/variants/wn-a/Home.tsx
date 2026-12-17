@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ModeToggle } from '../../components/ModeToggle';
+import { GearButton, PlaceButton } from '../../components/HeaderControls';
 import { Pair } from '../../components/Pair';
 import { Tile } from '../../components/Tile';
 import { formatDay, formatPop, hourOf, parseDate } from '../../core/format';
@@ -10,7 +10,7 @@ import './style.css';
 type Tab = 'today' | 'hours' | 'weeks';
 
 /** Weathernews-style: blue app bar, current card, segmented tabs, table columns with tiles. */
-export function WnAHome({ place, forecast, mode, onModeChange }: HomeProps) {
+export function WnAHome({ place, forecast, mode }: HomeProps) {
   const m = buildModel(forecast);
   const [tab, setTab] = useState<Tab>('weeks');
   const tabs: [Tab, string][] = [
@@ -21,8 +21,8 @@ export function WnAHome({ place, forecast, mode, onModeChange }: HomeProps) {
   return (
     <div className="v-wn wa">
       <header className="wa-bar">
-        <span>{place.name}</span>
-        <ModeToggle mode={mode} onChange={onModeChange} />
+        <span><PlaceButton name={place.name} /></span>
+        <GearButton />
       </header>
       <section className="wa-card wa-now">
         <div className="wa-now-t">今の天気</div>

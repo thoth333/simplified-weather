@@ -1,5 +1,5 @@
 import { Icon } from '../../components/Icon';
-import { ModeToggle } from '../../components/ModeToggle';
+import { GearButton, PlaceButton } from '../../components/HeaderControls';
 import { Pair } from '../../components/Pair';
 import { formatDay, formatLongDay, formatPop, hourOf } from '../../core/format';
 import { buildModel } from '../model';
@@ -7,13 +7,13 @@ import type { HomeProps } from '../types';
 import './style.css';
 
 /** Yahoo-style: banded headings, table rows. */
-export function YahooAHome({ place, forecast, mode, onModeChange }: HomeProps) {
+export function YahooAHome({ place, forecast, mode }: HomeProps) {
   const m = buildModel(forecast);
   return (
     <div className="v-yahoo ya">
       <div className="ya-place">
-        <span>{place.name}</span>
-        <ModeToggle mode={mode} onChange={onModeChange} />
+        <span><PlaceButton name={place.name} /></span>
+        <GearButton />
       </div>
       <div className="ya-band">{formatLongDay(m.today.date)}</div>
       <div className="ya-today">

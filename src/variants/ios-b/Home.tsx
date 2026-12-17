@@ -1,5 +1,5 @@
 import { Icon } from '../../components/Icon';
-import { ModeToggle } from '../../components/ModeToggle';
+import { GearButton, PlaceButton } from '../../components/HeaderControls';
 import { Pair } from '../../components/Pair';
 import { formatDay, formatPop } from '../../core/format';
 import { buildModel } from '../model';
@@ -7,17 +7,17 @@ import type { HomeProps } from '../types';
 import './style.css';
 
 /** iOS city-list style: every day is a rounded card with the pair on the right. */
-export function IosBHome({ place, forecast, mode, onModeChange }: HomeProps) {
+export function IosBHome({ place, forecast, mode }: HomeProps) {
   const m = buildModel(forecast);
   return (
     <div className="v-ios ib">
       <div className="ib-title">
         <span>天気</span>
-        <ModeToggle mode={mode} onChange={onModeChange} />
+        <GearButton />
       </div>
       <div className="ib-card ib-main">
         <div>
-          <div className="ib-place">{place.name}</div>
+          <div className="ib-place"><PlaceButton name={place.name} /></div>
           <div className="ib-sub">現在地</div>
           <div className="ib-label">{m.today.label}</div>
         </div>

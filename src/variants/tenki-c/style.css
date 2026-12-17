@@ -5,7 +5,7 @@
 .tc-today { display: flex; align-items: center; gap: 18px; padding: 22px 18px; }
 .tc-label { font-size: 15px; color: var(--sub); }
 .tc-pair { font-size: 52px; font-weight: 700; line-height: 1.1; }
-.tc-bar { height: 8px; background: var(--bg); }
+.tc-bar { height: 1px; background: var(--line); }
 .tc-hours { width: 100%; border-collapse: collapse; text-align: center; font-size: 15px; }
 .tc-hours td { padding: 7px 0; }
 .tc-hours tr:first-child td { color: var(--sub); font-size: 12px; padding-top: 12px; }

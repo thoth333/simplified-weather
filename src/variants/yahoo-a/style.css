@@ -1,11 +1,11 @@
 .v-yahoo {
-  --bg: #fff; --band: #e5eef7; --text: #222; --sub: #6b7480; --line: #d3dce8; --accent: #2255aa;
+  --bg: #fff; --band: #fff; --cell: #eef4fa; --text: #222; --sub: #6b7480; --line: #d3dce8; --accent: #2255aa;
   --max: #fd3102; --min: #0a38e4; --sep: #8a929c;
   --ic-sun: #f7931e; --ic-cloud: #b8bec8; --ic-rain: #2f6fe0; --ic-moon: #f2b705;
   background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.4;
 }
 [data-theme='dark'] .v-yahoo {
-  --bg: #13171d; --band: #1d2733; --text: #e6e9ee; --sub: #98a2b0; --line: #2c3745; --accent: #7aa2ff;
+  --bg: #13171d; --band: #1d2733; --cell: #1d2733; --text: #e6e9ee; --sub: #98a2b0; --line: #2c3745; --accent: #7aa2ff;
   --max: #ff6b4a; --min: #6c95ff; --sep: #6f7a89; --ic-cloud: #8b93a0; --ic-rain: #5b8cff;
 }
 .ya-place { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; font-size: 18px; font-weight: 700; border-bottom: 1px solid var(--line); background: var(--bg); }

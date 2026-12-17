@@ -6,7 +6,7 @@
 .tb-pair { display: block; font-size: 76px; font-weight: 700; line-height: 1.1; margin: 4px 0 8px; }
 .tb-cond { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; }
 .tb-pop { color: var(--accent); font-weight: 400; font-size: 14px; margin-left: 8px; }
-.tb-sec { background: var(--card); margin-top: 8px; padding: 6px 14px; }
+.tb-sec { background: var(--card); border-top: 1px solid var(--line); padding: 6px 14px; }
 .tb-hours { display: flex; overflow-x: auto; gap: 18px; padding: 8px 0; scrollbar-width: none; }
 .tb-hours::-webkit-scrollbar { display: none; }
 .tb-hours div { flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; }

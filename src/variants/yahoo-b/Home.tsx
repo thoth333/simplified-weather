@@ -1,5 +1,5 @@
 import { Icon } from '../../components/Icon';
-import { ModeToggle } from '../../components/ModeToggle';
+import { GearButton, PlaceButton } from '../../components/HeaderControls';
 import { Pair } from '../../components/Pair';
 import { reduce, toDecimal } from '../../core/simplify';
 import { formatDay, formatLongDay, formatPop } from '../../core/format';
@@ -8,14 +8,14 @@ import type { HomeProps } from '../types';
 import './style.css';
 
 /** Yahoo-style: max / min as two boxed cells with colored top borders. */
-export function YahooBHome({ place, forecast, mode, onModeChange }: HomeProps) {
+export function YahooBHome({ place, forecast, mode }: HomeProps) {
   const m = buildModel(forecast);
   const r = reduce(m.today.max, m.today.min);
   return (
     <div className="v-yahoo yb">
       <div className="yb-head">
-        <span>{place.name}</span>
-        <ModeToggle mode={mode} onChange={onModeChange} />
+        <span><PlaceButton name={place.name} /></span>
+        <GearButton />
       </div>
       <div className="yb-date">{formatLongDay(m.today.date)}</div>
       <div className="yb-row">

@@ -1,4 +1,4 @@
-import { ModeToggle } from '../../components/ModeToggle';
+import { GearButton, PlaceButton } from '../../components/HeaderControls';
 import { Pair } from '../../components/Pair';
 import { Tile } from '../../components/Tile';
 import { formatDay, formatPop } from '../../core/format';
@@ -7,13 +7,13 @@ import type { HomeProps } from '../types';
 import './style.css';
 
 /** Weathernews widget look: a grid of day tiles. */
-export function WnCHome({ place, forecast, mode, onModeChange }: HomeProps) {
+export function WnCHome({ place, forecast, mode }: HomeProps) {
   const m = buildModel(forecast);
   return (
     <div className="v-wn wc">
       <header className="wc-bar">
-        <span>{place.name}</span>
-        <ModeToggle mode={mode} onChange={onModeChange} />
+        <span><PlaceButton name={place.name} /></span>
+        <GearButton />
       </header>
       <div className="wc-grid">
         {m.days.map((d, i) => (

@@ -1,4 +1,4 @@
-import { ModeToggle } from '../../components/ModeToggle';
+import { GearButton, PlaceButton } from '../../components/HeaderControls';
 import { Pair } from '../../components/Pair';
 import { Tile } from '../../components/Tile';
 import { formatDay, formatPop, hourOf } from '../../core/format';
@@ -7,13 +7,13 @@ import type { HomeProps } from '../types';
 import './style.css';
 
 /** Weathernews colors and tiles, as a vertical list. */
-export function WnBHome({ place, forecast, mode, onModeChange }: HomeProps) {
+export function WnBHome({ place, forecast, mode }: HomeProps) {
   const m = buildModel(forecast);
   return (
     <div className="v-wn wb">
       <header className="wb-bar">
-        <span>{place.name}</span>
-        <ModeToggle mode={mode} onChange={onModeChange} />
+        <span><PlaceButton name={place.name} /></span>
+        <GearButton />
       </header>
       <section className="wb-hero">
         <Tile kind={m.today.icon} night={m.night} size={84} />

@@ -1,5 +1,5 @@
 import { Icon } from '../../components/Icon';
-import { ModeToggle } from '../../components/ModeToggle';
+import { GearButton, PlaceButton } from '../../components/HeaderControls';
 import { Pair } from '../../components/Pair';
 import { formatPop, hourOf, parseDate } from '../../core/format';
 import { buildModel } from '../model';
@@ -7,15 +7,15 @@ import type { HomeProps } from '../types';
 import './style.css';
 
 /** iOS Weather-style: large light numerals on a flat sky color, translucent cards. */
-export function IosAHome({ place, forecast, mode, onModeChange }: HomeProps) {
+export function IosAHome({ place, forecast, mode }: HomeProps) {
   const m = buildModel(forecast);
   return (
     <div className="v-ios ia">
       <div className="ia-top">
-        <ModeToggle mode={mode} onChange={onModeChange} />
+        <GearButton />
       </div>
       <div className="ia-hero">
-        <div className="ia-place">{place.name}</div>
+        <div className="ia-place"><PlaceButton name={place.name} /></div>
         <Pair max={m.today.max} min={m.today.min} mode={mode} className="ia-pair" />
         <div className="ia-label">{m.today.label}</div>
         <div className="ia-now">現在 {Math.round(forecast.current.temperature)}°</div>

@@ -1,5 +1,5 @@
 .v-wn {
-  --bg: #e7e9eb; --card: #fff; --head: #1f59ba; --label: #f4f4f4; --text: #222; --sub: #6f7780; --line: #e1e4e8; --accent: #3f8de8;
+  --bg: #fff; --card: #fff; --head: #1f59ba; --label: #fff; --text: #222; --sub: #6f7780; --line: #e1e4e8; --accent: #3f8de8;
   --max: #f64d00; --min: #0075f3; --sep: #9aa1a9;
   background: var(--bg); color: var(--text); min-height: 100vh;
 }
@@ -16,7 +16,7 @@
 .wa-bar { background: var(--bg); color: var(--text); padding: 16px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 20px; }
 .wa .mode-toggle button { color: var(--sub); font-size: 13px; }
 .wa .mode-toggle button[aria-pressed='true'] { color: var(--text); font-weight: 700; }
-.wa-card { background: var(--card); margin: 10px 8px 0; border-radius: 10px; padding: 12px 0 10px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); overflow: hidden; }
+.wa-card { background: var(--card); margin: 10px 8px 0; border: 1px solid var(--line); border-radius: 10px; padding: 12px 0 10px; overflow: hidden; }
 .wa-now { padding: 12px 14px; }
 .wa-now-t { color: var(--accent); font-weight: 700; font-size: 17px; }
 .wa-now-v { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 8px; font-size: 20px; }

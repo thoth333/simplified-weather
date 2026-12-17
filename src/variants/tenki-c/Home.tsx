@@ -1,5 +1,5 @@
 import { Icon } from '../../components/Icon';
-import { ModeToggle } from '../../components/ModeToggle';
+import { GearButton, PlaceButton } from '../../components/HeaderControls';
 import { Pair } from '../../components/Pair';
 import { formatDay, formatPop, hourOf } from '../../core/format';
 import { buildModel } from '../model';
@@ -7,13 +7,13 @@ import type { HomeProps } from '../types';
 import './style.css';
 
 /** tenki.jp colors, flat: no cards, thick gray separators, header is thin. */
-export function TenkiCHome({ place, forecast, mode, onModeChange }: HomeProps) {
+export function TenkiCHome({ place, forecast, mode }: HomeProps) {
   const m = buildModel(forecast);
   return (
     <div className="v-tenki tc">
       <header className="tc-head">
-        <span>{place.name}</span>
-        <ModeToggle mode={mode} onChange={onModeChange} />
+        <span><PlaceButton name={place.name} /></span>
+        <GearButton />
       </header>
       <div className="tc-today">
         <Icon kind={m.today.icon} night={m.night} size={64} />

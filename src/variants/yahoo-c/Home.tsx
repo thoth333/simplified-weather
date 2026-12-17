@@ -1,5 +1,5 @@
 import { Icon } from '../../components/Icon';
-import { ModeToggle } from '../../components/ModeToggle';
+import { GearButton, PlaceButton } from '../../components/HeaderControls';
 import { Pair } from '../../components/Pair';
 import { formatDay, formatLongDay, formatPop, hourOf } from '../../core/format';
 import { buildModel } from '../model';
@@ -7,13 +7,13 @@ import type { HomeProps } from '../types';
 import './style.css';
 
 /** Yahoo-style colors, but whitespace and hairlines only. */
-export function YahooCHome({ place, forecast, mode, onModeChange }: HomeProps) {
+export function YahooCHome({ place, forecast, mode }: HomeProps) {
   const m = buildModel(forecast);
   return (
     <div className="v-yahoo yc">
       <div className="yc-top">
-        <span className="yc-place">{place.name}</span>
-        <ModeToggle mode={mode} onChange={onModeChange} />
+        <span className="yc-place"><PlaceButton name={place.name} /></span>
+        <GearButton />
       </div>
       <div className="yc-hero">
         <div className="yc-date">{formatLongDay(m.today.date)}</div>
