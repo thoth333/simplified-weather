@@ -1,8 +1,9 @@
+import { CurrentLine } from '../../components/CurrentLine';
 import { GearButton, PlaceButton } from '../../components/HeaderControls';
 import { Pair } from '../../components/Pair';
 import { Tile } from '../../components/Tile';
 import { formatDay, formatPop, hourOf } from '../../core/format';
-import { buildModel } from '../model';
+import { buildModel, hourText } from '../model';
 import type { HomeProps } from '../types';
 import './style.css';
 
@@ -21,12 +22,13 @@ export function WnBHome({ place, forecast, mode }: HomeProps) {
           <div className="wb-label">{m.today.label}</div>
           <Pair max={m.today.max} min={m.today.min} mode={mode} className="wb-pair" />
           <div className="wb-sub">降水 {formatPop(m.today.precipProbability)}</div>
+          <CurrentLine forecast={forecast} />
         </div>
       </section>
       <div className="wb-hours">
         {m.hours.slice(0, 8).map((h) => (
           <div key={h.time}>
-            <span>{hourOf(h.time)}時</span>
+            <span>{hourText(h, '時')}</span>
             <Tile kind={h.icon} night={hourOf(h.time) >= 18 || hourOf(h.time) < 6} size={36} />
             <b>{Math.round(h.temperature)}</b>
           </div>

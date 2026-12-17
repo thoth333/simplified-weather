@@ -13,7 +13,7 @@
 .ia-pair { display: block; font-size: 84px; font-weight: 200; line-height: 1.1; letter-spacing: -1px; }
 .ia-pair .pair-sep { font-weight: 100; }
 .ia-label { font-size: 19px; margin-top: 2px; }
-.ia-now { color: var(--sub); font-size: 16px; margin-top: 2px; }
+.ia-now { margin-top: 4px; }
 .ia-card { background: var(--card); border-radius: 14px; margin: 10px 12px 0; padding: 10px 14px; }
 .ia-cap { color: var(--sub); font-size: 13px; padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
 .ia-hours { display: flex; overflow-x: auto; gap: 18px; scrollbar-width: none; }

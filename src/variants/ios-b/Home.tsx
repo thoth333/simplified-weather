@@ -1,12 +1,13 @@
-import { Icon } from '../../components/Icon';
+import { CurrentLine } from '../../components/CurrentLine';
 import { GearButton, PlaceButton } from '../../components/HeaderControls';
+import { Icon } from '../../components/Icon';
 import { Pair } from '../../components/Pair';
 import { formatDay, formatPop } from '../../core/format';
 import { buildModel } from '../model';
 import type { HomeProps } from '../types';
 import './style.css';
 
-/** iOS city-list style: every day is a rounded card with the pair on the right. */
+/** iOS city-list style: a large centered card for today, then a card per day. */
 export function IosBHome({ place, forecast, mode }: HomeProps) {
   const m = buildModel(forecast);
   return (
@@ -16,12 +17,14 @@ export function IosBHome({ place, forecast, mode }: HomeProps) {
         <GearButton />
       </div>
       <div className="ib-card ib-main">
-        <div>
-          <div className="ib-place"><PlaceButton name={place.name} /></div>
-          <div className="ib-sub">現在地</div>
-          <div className="ib-label">{m.today.label}</div>
+        <div className="ib-place">
+          <PlaceButton name={place.name} />
         </div>
         <Pair max={m.today.max} min={m.today.min} mode={mode} className="ib-big" />
+        <div className="ib-label">
+          <Icon kind={m.today.icon} night={m.night} size={22} /> {m.today.label}
+        </div>
+        <CurrentLine forecast={forecast} />
       </div>
       {m.days.slice(1).map((d) => (
         <div key={d.date} className="ib-card">

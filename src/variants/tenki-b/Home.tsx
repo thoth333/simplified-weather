@@ -1,8 +1,9 @@
 import { Icon } from '../../components/Icon';
+import { CurrentLine } from '../../components/CurrentLine';
 import { GearButton, PlaceButton } from '../../components/HeaderControls';
 import { Pair } from '../../components/Pair';
 import { formatDay, formatLongDay, formatPop, hourOf } from '../../core/format';
-import { buildModel } from '../model';
+import { buildModel, hourText } from '../model';
 import type { HomeProps } from '../types';
 import './style.css';
 
@@ -23,12 +24,13 @@ export function TenkiBHome({ place, forecast, mode }: HomeProps) {
           <span>{m.today.label}</span>
           <span className="tb-pop">降水 {formatPop(m.today.precipProbability)}</span>
         </div>
+        <CurrentLine forecast={forecast} className="tb-now" />
       </section>
       <section className="tb-sec">
         <div className="tb-hours">
           {m.hours.slice(0, 10).map((h) => (
             <div key={h.time}>
-              <span>{hourOf(h.time)}時</span>
+              <span>{hourText(h, '時')}</span>
               <b>{Math.round(h.temperature)}℃</b>
               <em>{formatPop(h.precipProbability)}</em>
             </div>

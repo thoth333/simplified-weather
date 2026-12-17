@@ -1,8 +1,9 @@
 import { Icon } from '../../components/Icon';
+import { CurrentLine } from '../../components/CurrentLine';
 import { GearButton, PlaceButton } from '../../components/HeaderControls';
 import { Pair } from '../../components/Pair';
 import { formatDay, formatPop, hourOf } from '../../core/format';
-import { buildModel } from '../model';
+import { buildModel, hourText } from '../model';
 import type { HomeProps } from '../types';
 import './style.css';
 
@@ -20,6 +21,7 @@ export function TenkiCHome({ place, forecast, mode }: HomeProps) {
         <div>
           <div className="tc-label">{m.today.label}</div>
           <Pair max={m.today.max} min={m.today.min} mode={mode} className="tc-pair" />
+          <CurrentLine forecast={forecast} />
         </div>
       </div>
       <div className="tc-bar" />
@@ -27,7 +29,7 @@ export function TenkiCHome({ place, forecast, mode }: HomeProps) {
         <tbody>
           <tr>
             {m.hours.slice(0, 7).map((h) => (
-              <td key={h.time}>{hourOf(h.time)}</td>
+              <td key={h.time}>{hourText(h)}</td>
             ))}
           </tr>
           <tr>

@@ -1,8 +1,9 @@
+import { CurrentLine } from '../../components/CurrentLine';
 import { Icon } from '../../components/Icon';
 import { GearButton, PlaceButton } from '../../components/HeaderControls';
 import { Pair } from '../../components/Pair';
 import { formatDay, formatLongDay, formatPop, hourOf } from '../../core/format';
-import { buildModel } from '../model';
+import { buildModel, hourText } from '../model';
 import type { HomeProps } from '../types';
 import './style.css';
 
@@ -21,13 +22,13 @@ export function YahooCHome({ place, forecast, mode }: HomeProps) {
         <div className="yc-cond">
           <Icon kind={m.today.icon} night={m.night} size={28} />
           <span>{m.today.label}</span>
-          <span className="yc-now">現在 {Math.round(forecast.current.temperature)}℃</span>
         </div>
+        <CurrentLine forecast={forecast} className="yc-now" />
       </div>
       <ul className="yc-hours">
         {m.hours.slice(0, 8).map((h) => (
           <li key={h.time}>
-            <span>{hourOf(h.time)}時</span>
+            <span>{hourText(h, '時')}</span>
             <Icon kind={h.icon} night={h.time.slice(11, 13) >= '18' || h.time.slice(11, 13) < '06'} size={24} />
             <span>{Math.round(h.temperature)}℃</span>
           </li>

@@ -1,8 +1,9 @@
 import { Icon } from '../../components/Icon';
+import { CurrentLine } from '../../components/CurrentLine';
 import { GearButton, PlaceButton } from '../../components/HeaderControls';
 import { Pair } from '../../components/Pair';
 import { formatPop, hourOf, parseDate } from '../../core/format';
-import { buildModel } from '../model';
+import { buildModel, hourText } from '../model';
 import type { HomeProps } from '../types';
 import './style.css';
 
@@ -18,14 +19,14 @@ export function IosAHome({ place, forecast, mode }: HomeProps) {
         <div className="ia-place"><PlaceButton name={place.name} /></div>
         <Pair max={m.today.max} min={m.today.min} mode={mode} className="ia-pair" />
         <div className="ia-label">{m.today.label}</div>
-        <div className="ia-now">現在 {Math.round(forecast.current.temperature)}°</div>
+        <CurrentLine forecast={forecast} className="ia-now" />
       </div>
       <section className="ia-card">
         <div className="ia-cap">時間別予報</div>
         <div className="ia-hours">
           {m.hours.slice(0, 12).map((h) => (
             <div key={h.time}>
-              <span>{hourOf(h.time)}時</span>
+              <span>{hourText(h, '時')}</span>
               <Icon kind={h.icon} night={hourOf(h.time) >= 18 || hourOf(h.time) < 6} size={26} />
               <b>{Math.round(h.temperature)}°</b>
             </div>

@@ -1,32 +1,36 @@
-import { Icon } from '../../components/Icon';
+import { CurrentLine } from '../../components/CurrentLine';
 import { GearButton, PlaceButton } from '../../components/HeaderControls';
+import { Icon } from '../../components/Icon';
 import { Pair } from '../../components/Pair';
-import { formatDay, formatLongDay, formatPop, hourOf } from '../../core/format';
-import { buildModel } from '../model';
+import { formatDay, formatLongDay, formatPop } from '../../core/format';
+import { buildModel, hourText } from '../model';
 import type { HomeProps } from '../types';
 import './style.css';
 
-/** Yahoo-style: banded headings, table rows. */
+/** Yahoo-style: large centered pair, then banded tables. */
 export function YahooAHome({ place, forecast, mode }: HomeProps) {
   const m = buildModel(forecast);
   return (
     <div className="v-yahoo ya">
       <div className="ya-place">
-        <span><PlaceButton name={place.name} /></span>
+        <PlaceButton name={place.name} />
         <GearButton />
       </div>
-      <div className="ya-band">{formatLongDay(m.today.date)}</div>
-      <div className="ya-today">
-        <Icon kind={m.today.icon} night={m.night} size={56} />
-        <div className="ya-label">{m.today.label}</div>
+      <div className="ya-hero">
+        <div className="ya-date">{formatLongDay(m.today.date)}</div>
         <Pair max={m.today.max} min={m.today.min} mode={mode} className="ya-pair" />
+        <div className="ya-cond">
+          <Icon kind={m.today.icon} night={m.night} size={30} />
+          <span>{m.today.label}</span>
+        </div>
+        <CurrentLine forecast={forecast} />
       </div>
       <table className="ya-table">
         <tbody>
           <tr>
             <th>時間</th>
             {m.hours.slice(0, 6).map((h) => (
-              <td key={h.time}>{hourOf(h.time)}</td>
+              <td key={h.time}>{hourText(h)}</td>
             ))}
           </tr>
           <tr>

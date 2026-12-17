@@ -1,3 +1,4 @@
+import { CurrentLine } from '../../components/CurrentLine';
 import { GearButton, PlaceButton } from '../../components/HeaderControls';
 import { Pair } from '../../components/Pair';
 import { Tile } from '../../components/Tile';
@@ -22,6 +23,7 @@ export function WnCHome({ place, forecast, mode }: HomeProps) {
             <Tile kind={d.icon} night={i === 0 && m.night} size={i === 0 ? 64 : 52} />
             <div className="wc-q">{formatPop(d.precipProbability)}</div>
             <Pair max={d.max} min={d.min} mode={mode} className="wc-p" />
+            {i === 0 && <CurrentLine forecast={forecast} />}
           </div>
         ))}
       </div>

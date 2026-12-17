@@ -16,3 +16,4 @@
 .tb-row:last-child { border-bottom: 0; }
 .tb-rp { font-size: 20px; font-weight: 700; text-align: center; }
 .tb-rq { color: var(--accent); width: 3em; text-align: right; }
+.tb-now { margin-top: 6px; }

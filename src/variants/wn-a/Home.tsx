@@ -3,7 +3,7 @@ import { GearButton, PlaceButton } from '../../components/HeaderControls';
 import { Pair } from '../../components/Pair';
 import { Tile } from '../../components/Tile';
 import { formatDay, formatPop, hourOf, parseDate } from '../../core/format';
-import { buildModel } from '../model';
+import { buildModel, hourText } from '../model';
 import type { HomeProps } from '../types';
 import './style.css';
 
@@ -31,6 +31,7 @@ export function WnAHome({ place, forecast, mode }: HomeProps) {
           <span>{forecast.current.label}</span>
           <b>{forecast.current.temperature.toFixed(1)}</b>
           <small>℃</small>
+          {forecast.current.station && <em className="wa-st">アメダス {forecast.current.station}</em>}
         </div>
       </section>
       <section className="wa-card">
@@ -93,7 +94,7 @@ export function WnAHome({ place, forecast, mode }: HomeProps) {
               <tr>
                 <th>時</th>
                 {m.hours.slice(0, 5).map((h) => (
-                  <td key={h.time}>{hourOf(h.time)}</td>
+                  <td key={h.time}>{hourText(h)}</td>
                 ))}
               </tr>
               <tr>

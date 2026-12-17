@@ -29,7 +29,8 @@ export interface HourForecast {
 }
 
 export interface Forecast {
-  current: { time: string; label: string; icon: IconKey; temperature: number; isDay: boolean };
+  /** station is set when temperature is an AMeDAS observation instead of the model value */
+  current: { time: string; label: string; icon: IconKey; temperature: number; isDay: boolean; station?: string };
   hourly: HourForecast[];
   daily: DayForecast[];
 }

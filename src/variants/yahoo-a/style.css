@@ -14,9 +14,10 @@
 .ya .mode-toggle button:last-child { border-radius: 0 3px 3px 0; border-left: 0; }
 .ya .mode-toggle button[aria-pressed='true'] { background: var(--accent); color: var(--bg); }
 .ya-band { background: var(--band); padding: 8px 14px; font-weight: 700; font-size: 15px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 12px; }
-.ya-today { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 12px 14px; }
-.ya-label { font-size: 17px; font-weight: 700; }
-.ya-pair { font-size: 34px; font-weight: 700; }
+.ya-hero { text-align: center; padding: 26px 14px 20px; }
+.ya-date { font-size: 14px; color: var(--sub); }
+.ya-cond { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 17px; font-weight: 700; margin: 2px 0 4px; }
+.ya-pair { display: block; font-size: 68px; font-weight: 700; line-height: 1.12; margin: 6px 0; }
 .ya-table { width: calc(100% - 28px); margin: 0 14px; border-collapse: collapse; text-align: center; font-size: 14px; }
 .ya-table th, .ya-table td { border: 1px solid var(--line); padding: 7px 2px; }
 .ya-table th { background: var(--band); width: 14%; font-weight: 700; }

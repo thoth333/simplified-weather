@@ -1,3 +1,4 @@
+import { CurrentLine } from '../../components/CurrentLine';
 import { GearButton, PlaceButton } from '../../components/HeaderControls';
 import { Pair } from '../../components/Pair';
 import { formatDay, formatPop } from '../../core/format';
@@ -16,6 +17,7 @@ export function IosCHome({ place, forecast, mode }: HomeProps) {
       </div>
       <Pair max={m.today.max} min={m.today.min} mode={mode} className="ic-pair" />
       <div className="ic-label">{m.today.label}</div>
+      <CurrentLine forecast={forecast} className="ic-now" />
       <ul className="ic-list">
         {m.days.slice(1).map((d) => (
           <li key={d.date}>

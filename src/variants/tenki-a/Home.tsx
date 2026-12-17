@@ -1,42 +1,50 @@
-import { Icon } from '../../components/Icon';
+import { CurrentLine } from '../../components/CurrentLine';
 import { GearButton, PlaceButton } from '../../components/HeaderControls';
+import { Icon } from '../../components/Icon';
 import { Pair } from '../../components/Pair';
-import { formatDay, formatPop, hourOf } from '../../core/format';
-import { buildModel } from '../model';
+import { formatDay, formatPop } from '../../core/format';
+import { buildModel, hourText } from '../model';
 import type { HomeProps } from '../types';
 import './style.css';
 
-/** tenki.jp-style: blue header, white cards on gray, today/tomorrow side by side. */
+/** tenki.jp-style: one hero card with today centered and tomorrow underneath. */
 export function TenkiAHome({ place, forecast, mode }: HomeProps) {
   const m = buildModel(forecast);
-  const cols = [
-    { label: '今日', d: m.today, night: m.night },
-    ...(m.tomorrow ? [{ label: '明日', d: m.tomorrow, night: false }] : []),
-  ];
   return (
     <div className="v-tenki ta">
       <header className="ta-head">
-        <span className="ta-pill"><PlaceButton name={place.name} /></span>
+        <span className="ta-pill">
+          <PlaceButton name={place.name} />
+        </span>
         <GearButton />
       </header>
-      <section className="ta-card ta-two">
-        {cols.map(({ label, d, night }) => (
-          <div key={label} className="ta-col">
-            <div className="ta-lab">
-              {label} <b>{formatDay(d.date)}</b>
-            </div>
-            <Icon kind={d.icon} night={night} size={52} />
-            <div className="ta-cond">{d.label}</div>
-            <Pair max={d.max} min={d.min} mode={mode} className="ta-pair" />
-            <div className="ta-pop">{formatPop(d.precipProbability)}</div>
+      <section className="ta-card ta-hero">
+        <div className="ta-lab">
+          今日 <b>{formatDay(m.today.date)}</b>
+        </div>
+        <Pair max={m.today.max} min={m.today.min} mode={mode} className="ta-pair" />
+        <div className="ta-cond">
+          <Icon kind={m.today.icon} night={m.night} size={34} />
+          <span>{m.today.label}</span>
+          <span className="ta-pop">降水 {formatPop(m.today.precipProbability)}</span>
+        </div>
+        <CurrentLine forecast={forecast} />
+        {m.tomorrow && (
+          <div className="ta-tom">
+            <span>
+              明日 <b>{formatDay(m.tomorrow.date)}</b>
+            </span>
+            <Icon kind={m.tomorrow.icon} size={26} />
+            <Pair max={m.tomorrow.max} min={m.tomorrow.min} mode={mode} className="ta-tp" />
+            <span className="ta-pop">{formatPop(m.tomorrow.precipProbability)}</span>
           </div>
-        ))}
+        )}
       </section>
       <section className="ta-card ta-hours">
         {m.hours.slice(0, 12).map((h) => (
           <div key={h.time} className="ta-h">
-            <span className="ta-ht">{hourOf(h.time)}</span>
-            <Icon kind={h.icon} night={hourOf(h.time) >= 18 || hourOf(h.time) < 6} size={26} />
+            <span className="ta-ht">{hourText(h)}</span>
+            <Icon kind={h.icon} night={Number(h.time.slice(11, 13)) >= 18 || Number(h.time.slice(11, 13)) < 6} size={26} />
             <span>{Math.round(h.temperature)}</span>
             <span className="ta-hp">{formatPop(h.precipProbability)}</span>
           </div>

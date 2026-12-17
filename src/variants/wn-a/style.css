@@ -40,3 +40,4 @@
 [data-theme='dark'] .wa-tabs { background: #23272c; }
 .wa-tabs button { flex: 1; border: 0; background: none; color: var(--sub); font: inherit; font-size: 15px; padding: 9px 0; border-radius: 8px; }
 .wa-tabs button[aria-pressed='true'] { background: #3f8de8; color: #fff; font-weight: 700; }
+.wa-st { font-style: normal; font-size: 11px; color: var(--sub); margin-left: 6px; }

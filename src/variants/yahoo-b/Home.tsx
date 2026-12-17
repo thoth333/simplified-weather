@@ -1,26 +1,25 @@
-import { Icon } from '../../components/Icon';
+import { CurrentLine } from '../../components/CurrentLine';
 import { GearButton, PlaceButton } from '../../components/HeaderControls';
+import { Icon } from '../../components/Icon';
 import { Pair } from '../../components/Pair';
-import { reduce, toDecimal } from '../../core/simplify';
 import { formatDay, formatLongDay, formatPop } from '../../core/format';
+import { reduce, toDecimal } from '../../core/simplify';
 import { buildModel } from '../model';
 import type { HomeProps } from '../types';
 import './style.css';
 
-/** Yahoo-style: max / min as two boxed cells with colored top borders. */
+/** Yahoo-style: max / min as two large boxed cells, centered. */
 export function YahooBHome({ place, forecast, mode }: HomeProps) {
   const m = buildModel(forecast);
   const r = reduce(m.today.max, m.today.min);
   return (
     <div className="v-yahoo yb">
       <div className="yb-head">
-        <span><PlaceButton name={place.name} /></span>
+        <PlaceButton name={place.name} />
         <GearButton />
       </div>
-      <div className="yb-date">{formatLongDay(m.today.date)}</div>
-      <div className="yb-row">
-        <Icon kind={m.today.icon} night={m.night} size={52} />
-        <span className="yb-label">{m.today.label}</span>
+      <div className="yb-hero">
+        <div className="yb-hdate">{formatLongDay(m.today.date)}</div>
         <div className="yb-cells">
           {mode === 'fraction' ? (
             <>
@@ -31,6 +30,11 @@ export function YahooBHome({ place, forecast, mode }: HomeProps) {
             <div className="yb-cell yb-dec">{toDecimal(m.today.max, m.today.min).text}</div>
           )}
         </div>
+        <div className="yb-cond">
+          <Icon kind={m.today.icon} night={m.night} size={30} />
+          <span>{m.today.label}</span>
+        </div>
+        <CurrentLine forecast={forecast} />
       </div>
       <div className="yb-date">週間天気</div>
       <div className="yb-grid">
