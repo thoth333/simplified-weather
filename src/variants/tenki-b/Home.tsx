@@ -2,7 +2,7 @@ import { Icon } from '../../components/Icon';
 import { CurrentLine } from '../../components/CurrentLine';
 import { GearButton, PlaceButton } from '../../components/HeaderControls';
 import { Pair } from '../../components/Pair';
-import { formatDay, formatLongDay, formatPop, hourOf } from '../../core/format';
+import { formatDay, formatLongDay, formatPop } from '../../core/format';
 import { buildModel, hourText } from '../model';
 import type { HomeProps } from '../types';
 import './style.css';
@@ -26,16 +26,15 @@ export function TenkiBHome({ place, forecast, mode }: HomeProps) {
         </div>
         <CurrentLine forecast={forecast} className="tb-now" />
       </section>
-      <section className="tb-sec">
-        <div className="tb-hours">
-          {m.hours.slice(0, 10).map((h) => (
-            <div key={h.time}>
-              <span>{hourText(h, '時')}</span>
-              <b>{Math.round(h.temperature)}℃</b>
-              <em>{formatPop(h.precipProbability)}</em>
-            </div>
-          ))}
-        </div>
+      <section className="ta-card ta-hours">
+        {m.hours.slice(0, 12).map((h) => (
+          <div key={h.time} className="ta-h">
+            <span className="ta-ht">{hourText(h)}</span>
+            <Icon kind={h.icon} night={Number(h.time.slice(11, 13)) >= 18 || Number(h.time.slice(11, 13)) < 6} size={26} />
+            <span>{Math.round(h.temperature)}</span>
+            <span className="ta-hp">{formatPop(h.precipProbability)}</span>
+          </div>
+        ))}
       </section>
       <section className="tb-sec">
         {m.days.slice(1).map((d) => (
