@@ -23,7 +23,6 @@ public final class WidgetProviders {
 
     public static class S1 extends Base {}
     public static class S2 extends Base {}
-    public static class W1 extends Base {}
     public static class W2 extends Base {}
     public static class L1 extends Base {}
     public static class L2 extends Base {}

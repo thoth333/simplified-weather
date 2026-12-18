@@ -16,9 +16,9 @@ import dev.thwth.simplifiedweather.R;
 public final class Updater {
     private Updater() {}
 
-    static final String[] KINDS = {"s1", "s2", "w1", "w2", "l1", "l2"};
+    static final String[] KINDS = {"s1", "s2", "w2", "l1", "l2"};
     private static final Class<?>[] PROVIDERS = {
-            WidgetProviders.S1.class, WidgetProviders.S2.class, WidgetProviders.W1.class,
+            WidgetProviders.S1.class, WidgetProviders.S2.class,
             WidgetProviders.W2.class, WidgetProviders.L1.class, WidgetProviders.L2.class};
 
     /** Runs on a background thread; finishes the pending broadcast result when given. */

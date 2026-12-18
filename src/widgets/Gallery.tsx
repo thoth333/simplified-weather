@@ -48,23 +48,6 @@ export function Gallery() {
       ),
     },
     {
-      id: 'W1', title: '横長 4×2 案W1(左右分割)', w: 340, h: 160,
-      body: (
-        <div className="wg w1">
-          <div className="wg-left">
-            <div className="wg-sub">{place} {formatLongDay(today.date)}</div>
-            {P(today, 'wg-pair')}
-          </div>
-          <div className="wg-right">
-            <Icon kind={today.icon} night={night} size={40} />
-            <div className="wg-bold">{today.label}</div>
-            <div className="wg-sub">現在 {now}℃</div>
-            <div className="wg-pop">降水 {formatPop(today.precipProbability)}</div>
-          </div>
-        </div>
-      ),
-    },
-    {
       id: 'W2', title: '横長 4×2 案W2(時間別つき)', w: 340, h: 160,
       body: (
         <div className="wg w2">
