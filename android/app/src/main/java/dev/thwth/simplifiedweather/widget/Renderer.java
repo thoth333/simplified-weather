@@ -15,6 +15,7 @@ final class Renderer {
     static final int MAXC = 0xFFF43F51, MINC = 0xFF578CDA, SEP = 0xFFAAAAAA, TEXT = 0xFF222222, SUB = 0xFF777777, ACCENT = 0xFF0061CA;
     private static final String[] WEEK = {"日", "月", "火", "水", "木", "金", "土"};
     private static final float PAD = 12;
+    private static final float DAY_ROW = 30;
 
     private final Canvas c;
     private final float w, h;
@@ -58,7 +59,7 @@ final class Renderer {
     private void s1() {
         text(place, w / 2, PAD + 11, 12, SUB, false, Paint.Align.CENTER);
         pair(f.days.get(0).max, f.days.get(0).min, w / 2, h / 2 + 15, 40, Paint.Align.CENTER, w - PAD * 2);
-        text("現在 " + now() + "℃", w / 2, h - PAD - 2, 12, SUB, false, Paint.Align.CENTER);
+        text(now() + "℃", w / 2, h - PAD - 2, 12, SUB, false, Paint.Align.CENTER);
     }
 
     private void s2() {
@@ -66,14 +67,14 @@ final class Renderer {
         text(place, PAD, PAD + 11, 12, SUB, false, Paint.Align.LEFT);
         IconPainter.draw(c, Weather.icon(f.currentCode), !f.isDay, w - PAD - 26, PAD - 2, 26);
         pair(t.max, t.min, w / 2, h / 2 + 17, 38, Paint.Align.CENTER, w - PAD * 2);
-        text("現在 " + now() + "℃・降水 " + pop(t.pop), w / 2, h - PAD - 2, 11, SUB, false, Paint.Align.CENTER);
+        text(now() + "℃・" + pop(t.pop), w / 2, h - PAD - 2, 11, SUB, false, Paint.Align.CENTER);
     }
 
     private void w2() {
         boolean compact = h < 150;
         float hoursH = compact ? 46 : 54;
         float hoursTop = h - PAD - hoursH;
-        float size = Math.max(22, Math.min(38, (hoursTop - (PAD + 11 + 6) - 8) / 0.74f));
+        float size = Math.max(22, Math.min(38, (hoursTop - (PAD + 11 + 10) - 8) / 0.74f));
         header(size, 30);
         hours(6, hoursTop, compact);
     }
@@ -81,29 +82,28 @@ final class Renderer {
     private void l1() {
         Forecast.Day t = f.days.get(0);
         text(place + " " + longDay(t.date), w / 2, PAD + 11, 12, SUB, false, Paint.Align.CENTER);
-        pair(t.max, t.min, w / 2, PAD + 11 + 6 + 31, 42, Paint.Align.CENTER, w - PAD * 2);
-        float rowY = PAD + 11 + 6 + 31 + 8;
+        pair(t.max, t.min, w / 2, PAD + 11 + 10 + 31, 42, Paint.Align.CENTER, w - PAD * 2);
+        float rowY = PAD + 11 + 10 + 31 + 8;
         String label = Weather.label(f.currentCode);
         Paint m = paint(14, TEXT, true);
-        float lw = m.measureText(label), pw = paint(12, ACCENT, false).measureText("降水 " + pop(t.pop));
+        float lw = m.measureText(label), pw = paint(12, ACCENT, false).measureText(pop(t.pop));
         float total = 28 + 6 + lw + 8 + pw, x = (w - total) / 2;
         IconPainter.draw(c, Weather.icon(f.currentCode), !f.isDay, x, rowY, 28);
         text(label, x + 34, rowY + 19, 14, TEXT, true, Paint.Align.LEFT);
-        text("降水 " + pop(t.pop), x + 34 + lw + 8, rowY + 19, 12, ACCENT, false, Paint.Align.LEFT);
-        text("現在 " + now() + "℃", w / 2, rowY + 28 + 15, 12, SUB, false, Paint.Align.CENTER);
+        text(pop(t.pop), x + 34 + lw + 8, rowY + 19, 12, ACCENT, false, Paint.Align.LEFT);
+        text(now() + "℃", w / 2, rowY + 28 + 15, 12, SUB, false, Paint.Align.CENTER);
         float hoursTop = rowY + 28 + 22;
         hours(6, hoursTop, true);
         float daysTop = hoursTop + 46 + 4;
-        int n = (int) Math.max(0, Math.min(3, Math.floor((h - PAD - daysTop) / 28)));
-        days(1, n, daysTop, n * 28);
+        int n = (int) Math.max(0, Math.min(6, Math.min(f.days.size() - 1, Math.floor((h - PAD - daysTop) / DAY_ROW))));
+        days(1, n, daysTop, n * DAY_ROW);
     }
 
     private void l2() {
         header(40, 30);
-        float top = PAD + 78, avail = h - PAD - top;
-        int n = (int) Math.max(1, Math.min(6, Math.min(f.days.size() - 1, Math.floor(avail / 26))));
-        float row = Math.min(34, avail / n);
-        days(1, n, top + (avail - row * n) / 2, row * n);
+        float top = PAD + 82, avail = h - PAD - top;
+        int n = (int) Math.max(1, Math.min(6, Math.min(f.days.size() - 1, Math.floor(avail / DAY_ROW))));
+        days(1, n, top, n * DAY_ROW);
     }
 
     // ---------- parts ----------
@@ -112,9 +112,9 @@ final class Renderer {
     private void header(float pairSize, float unusedGap) {
         Forecast.Day t = f.days.get(0);
         text(place + " " + longDay(t.date), PAD, PAD + 11, 12, SUB, false, Paint.Align.LEFT, w - PAD * 2 - 80);
-        pair(t.max, t.min, PAD, PAD + 11 + 6 + pairSize * 0.74f, pairSize, Paint.Align.LEFT, w - PAD * 2 - 80);
+        pair(t.max, t.min, PAD, PAD + 11 + 10 + pairSize * 0.74f, pairSize, Paint.Align.LEFT, w - PAD * 2 - 80);
         IconPainter.draw(c, Weather.icon(f.currentCode), !f.isDay, w - PAD - 34, PAD, 34);
-        text("現在 " + now() + "℃", w - PAD, PAD + 34 + 16, 12, SUB, false, Paint.Align.RIGHT);
+        text(now() + "℃", w - PAD, PAD + 34 + 16, 12, SUB, false, Paint.Align.RIGHT);
     }
 
     /** hour columns: label, icon, temperature. top = y of the label's top. */
@@ -125,7 +125,7 @@ final class Renderer {
             Forecast.Hour hr = hs.get(i);
             float cx = PAD + colW * (i + 0.5f);
             int hour = Integer.parseInt(hr.time.substring(11, 13));
-            text(i == 0 ? "現在" : String.valueOf(hour), cx, top + 10, 12, SUB, false, Paint.Align.CENTER);
+            text(String.valueOf(hour), cx, top + 10, 12, SUB, false, Paint.Align.CENTER);
             float is = compact ? 18 : 20;
             IconPainter.draw(c, Weather.icon(hr.code), hour >= 18 || hour < 6, cx - is / 2, top + (compact ? 14 : 16), is);
             double temp = i == 0 ? f.currentTemp : hr.temp;
