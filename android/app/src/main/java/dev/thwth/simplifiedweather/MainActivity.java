@@ -27,6 +27,8 @@ public class MainActivity extends BridgeActivity {
         WindowCompat.getInsetsController(getWindow(), content).setAppearanceLightStatusBars(true);
         WindowCompat.getInsetsController(getWindow(), content).setAppearanceLightNavigationBars(true);
         getWindow().getDecorView().setBackgroundColor(0xFFFFFFFF);
+        // edge-to-edge: the bar areas show this view's own background (the padding area), not the status bar color
+        content.setBackgroundColor(Color.WHITE);
         // same color as the page so the bars do not look darker
         getWindow().setStatusBarColor(Color.WHITE);
         getWindow().setNavigationBarColor(Color.WHITE);
