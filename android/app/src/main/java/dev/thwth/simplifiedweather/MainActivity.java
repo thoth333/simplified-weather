@@ -9,11 +9,15 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import com.getcapacitor.BridgeActivity;
+import dev.thwth.simplifiedweather.widget.WidgetBridgePlugin;
 
 public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        registerPlugin(WidgetBridgePlugin.class);
         super.onCreate(savedInstanceState);
+        // no rubber-band stretch when pulling past the top/bottom
+        getBridge().getWebView().setOverScrollMode(View.OVER_SCROLL_NEVER);
         // Edge-to-edge is forced on newer Android: keep the web content out of the
         // status bar / navigation bar / camera cutout by padding the root view.
         View content = findViewById(android.R.id.content);

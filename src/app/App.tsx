@@ -1,10 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Home } from '../home/Home';
 import { usePlaces } from './places';
 import { PlaceSheet, SettingsSheet } from './Sheets';
 import { useSettings, useResolvedTheme } from './settings';
 import { UiContext } from './ui';
 import { useForecast } from './useForecast';
+import { syncWidgets } from './widgetBridge';
 import './sheets.css';
 
 export function App() {
@@ -17,6 +18,12 @@ export function App() {
     () => ({ openPlaces: () => setSheet('places'), openSettings: () => setSheet('settings') }),
     [],
   );
+
+  const { mode, fractionUnit } = settings;
+  const { name, latitude, longitude } = places.current;
+  useEffect(() => {
+    syncWidgets({ mode, fractionUnit, name, latitude, longitude });
+  }, [mode, fractionUnit, name, latitude, longitude]);
 
   document.documentElement.dataset.theme = theme;
   document.documentElement.classList.toggle('u-frac', settings.fractionUnit);

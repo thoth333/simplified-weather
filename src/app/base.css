@@ -29,3 +29,4 @@ html.u-frac .pair-unit-frac, .u-frac .pair-unit-frac { display: inline; }
 .mode-switch button { flex: 1; padding: 14px 0; border: 0; border-right: 2px solid var(--text, #333); background: transparent; color: var(--text, #333); font: inherit; font-size: 20px; font-weight: 700; }
 .mode-switch button:last-child { border-right: 0; }
 .mode-switch button[aria-pressed='true'] { background: var(--text, #333); color: var(--bg, #fff); }
+html, body { overscroll-behavior: none; }

@@ -24,6 +24,78 @@
 
         </activity>
 
+        <receiver
+            android:name=".widget.WidgetProviders$S1"
+            android:label="約分天気 小 S1 数字中心"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_s1" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.WidgetProviders$S2"
+            android:label="約分天気 小 S2 天気つき"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_s2" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.WidgetProviders$W1"
+            android:label="約分天気 横長 W1 左右分割"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_w1" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.WidgetProviders$W2"
+            android:label="約分天気 横長 W2 時間別つき"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_w2" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.WidgetProviders$L1"
+            android:label="約分天気 大 L1 今日と3日"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_l1" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.WidgetProviders$L2"
+            android:label="約分天気 大 L2 週間"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_l2" />
+        </receiver>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
