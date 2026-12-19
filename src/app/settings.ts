@@ -23,7 +23,7 @@ export interface Settings {
   theme: 'system' | 'light' | 'dark';
 }
 
-const DEFAULTS: Settings = { mode: 'fraction', dateMode: 'normal', showWeekday: true, notify: { enabled: false, time: '07:00', mode: 'fraction', dateMode: 'normal', weekday: true }, unit: 'C', theme: 'light', fractionUnit: true, showSwitch: false };
+const DEFAULTS: Settings = { mode: 'fraction', dateMode: 'normal', showWeekday: true, notify: { enabled: false, time: '07:00', mode: 'fraction', dateMode: 'normal' }, unit: 'C', theme: 'system', fractionUnit: true, showSwitch: false };
 
 function merge(saved: Partial<Settings>): Settings {
   return { ...DEFAULTS, ...saved, notify: { ...DEFAULTS.notify, ...saved.notify } };

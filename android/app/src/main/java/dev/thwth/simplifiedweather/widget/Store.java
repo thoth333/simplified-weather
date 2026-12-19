@@ -39,16 +39,15 @@ final class Store {
 
     // ---------- daily notification ----------
 
-    void saveNotify(boolean enabled, int hour, int minute, String mode, String dateMode, boolean weekday) {
+    void saveNotify(boolean enabled, int hour, int minute, String mode, String dateMode) {
         p.edit().putBoolean("notifyOn", enabled).putInt("notifyHour", hour).putInt("notifyMinute", minute)
-                .putString("notifyMode", mode).putString("notifyDateMode", dateMode).putBoolean("notifyWeekday", weekday).apply();
+                .putString("notifyMode", mode).putString("notifyDateMode", dateMode).apply();
     }
 
     boolean notifyEnabled() { return p.getBoolean("notifyOn", false); }
     int notifyHour() { return p.getInt("notifyHour", 7); }
     int notifyMinute() { return p.getInt("notifyMinute", 0); }
     String notifyMode() { return p.getString("notifyMode", "fraction"); }
-    boolean notifyWeekday() { return p.getBoolean("notifyWeekday", true); }
     String notifyDateMode() { return p.getString("notifyDateMode", "normal"); }
 
     /** JSON array of {name, latitude, longitude}: the app's history, offered as places in the widget settings */

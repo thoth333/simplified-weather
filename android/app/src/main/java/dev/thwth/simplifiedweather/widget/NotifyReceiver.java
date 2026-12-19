@@ -56,7 +56,7 @@ public class NotifyReceiver extends BroadcastReceiver {
         }
         f = f.convert(s.tempUnit());
         if (f.days.isEmpty()) return;
-        NotificationText.Result r = NotificationText.build(f, place.name, s.notifyMode(), s.notifyDateMode(), s.notifyWeekday(), s.tempUnit(), s.unit(), hour);
+        NotificationText.Result r = NotificationText.build(f, place.name, s.notifyMode(), s.notifyDateMode(), s.weekday(), s.tempUnit(), s.unit(), hour);
         show(ctx, r);
     }
 

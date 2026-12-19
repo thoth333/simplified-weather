@@ -9,6 +9,7 @@ import { convertForecast } from '../core/unit';
 import { useForecast } from './useForecast';
 import { syncWidgets } from './widgetBridge';
 import { configureNotifications } from './notify';
+import { setNativeTheme } from './appearance';
 import './sheets.css';
 
 export function App() {
@@ -61,6 +62,9 @@ export function App() {
   }, [mode, dateMode, showWeekday, unit, fractionUnit, name, latitude, longitude, favorites, places.current.gps]);
 
   document.documentElement.dataset.theme = theme;
+  useEffect(() => {
+    setNativeTheme(theme === 'dark');
+  }, [theme]);
   document.documentElement.classList.toggle('u-frac', settings.fractionUnit);
 
   return (
@@ -96,6 +100,8 @@ export function App() {
           mode={settings.mode}
           onModeChange={(mode) => update({ mode })}
           dateMode={settings.dateMode}
+          theme={settings.theme}
+          onThemeChange={(theme) => update({ theme })}
           showWeekday={settings.showWeekday}
           onDateModeChange={(dateMode) => update({ dateMode })}
           onShowWeekdayChange={(showWeekday) => update({ showWeekday })}

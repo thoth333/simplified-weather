@@ -1,6 +1,7 @@
 @import './tokens.css';
 *, *::before, *::after { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); }
+[data-theme='dark'] { color-scheme: dark; }
 body { -webkit-text-size-adjust: 100%; }
 /* app-like behavior: no pinch/double-tap zoom, no browser tap highlight, no text selection */
 html { touch-action: pan-x pan-y; -webkit-tap-highlight-color: transparent; }

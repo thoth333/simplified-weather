@@ -1,3 +1,4 @@
+import type { Settings } from './settings';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ModeToggle } from '../components/ModeToggle';
 import type { Mode } from '../core/simplify';
@@ -7,9 +8,7 @@ import {
   notificationsAllowed,
   openNotificationSettings,
   requestNotifications,
-  testNotification,
   type NotifyConfig,
-  type TestResult,
 } from './notify';
 import type { Place } from '../data/openMeteo';
 
@@ -144,6 +143,8 @@ interface SettingsSheetProps {
   onModeChange: (m: Mode) => void;
   dateMode: Mode;
   onDateModeChange: (m: Mode) => void;
+  theme: Settings['theme'];
+  onThemeChange: (t: Settings['theme']) => void;
   showWeekday: boolean;
   onShowWeekdayChange: (v: boolean) => void;
   unit: Unit;
@@ -170,7 +171,6 @@ function Switch({ checked, onChange, label }: { checked: boolean; onChange: (v: 
 /** 通知: on / off (the OS permission is asked for when switching on), time, and how the numbers are written. */
 function NotifyGroup({ notify, onChange }: { notify: NotifyConfig; onChange: (patch: Partial<NotifyConfig>) => void }) {
   const [denied, setDenied] = useState(false);
-  const [test, setTest] = useState<TestResult | 'idle'>('idle');
   // the user may have switched notifications off in the device settings in the meantime
   useEffect(() => {
     if (notify.enabled) notificationsAllowed().then((ok) => setDenied(!ok));
@@ -185,11 +185,6 @@ function NotifyGroup({ notify, onChange }: { notify: NotifyConfig; onChange: (pa
     setDenied(!ok);
     onChange({ enabled: ok });
   };
-  const run = () =>
-    testNotification().then((r) => {
-      setTest(r);
-      if (r === 'sent') setTimeout(() => setTest('idle'), 4000);
-    });
   return (
     <Group title="通知">
       <div className="sheet-field">
@@ -223,20 +218,9 @@ function NotifyGroup({ notify, onChange }: { notify: NotifyConfig; onChange: (pa
             <span>日付の表示</span>
             <ModeToggle mode={notify.dateMode} onChange={(dateMode) => onChange({ dateMode })} className="sheet-toggle" />
           </div>
-          <div className="sheet-field">
-            <span>日付に曜日を付ける</span>
-            <Switch checked={notify.weekday} onChange={(weekday) => onChange({ weekday })} label="通知の日付に曜日を付ける" />
-          </div>
           <p className="sheet-note">通知する時刻が16時より前なら今日、16時以降なら明日の予報を知らせます。</p>
         </>
       )}
-      {/* temporary: sends the notification in a few seconds so its look can be checked */}
-      <button type="button" className="sheet-test" onClick={run}>
-        2秒後に通知を試す
-      </button>
-      {test === 'sent' && <p className="sheet-msg">通知を送ります。ホームに戻るか、通知を引き下げて確認してください。</p>}
-      {test === 'denied' && <p className="sheet-msg">通知が許可されていません。端末の設定から許可できます。</p>}
-      {test === 'unavailable' && <p className="sheet-msg">この環境では通知を送れません。</p>}
     </Group>
   );
 }
@@ -250,8 +234,14 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
+const THEMES: [Settings['theme'], string][] = [
+  ['system', 'システム'],
+  ['light', 'ライト'],
+  ['dark', 'ダーク'],
+];
+
 export function SettingsSheet({
-  mode, onModeChange, dateMode, onDateModeChange, showWeekday, onShowWeekdayChange, unit, onUnitChange, notify, onNotifyChange, showSwitch, onShowSwitchChange,
+  mode, onModeChange, dateMode, onDateModeChange, showWeekday, onShowWeekdayChange, theme, onThemeChange, unit, onUnitChange, notify, onNotifyChange, showSwitch, onShowSwitchChange,
   fractionUnit, onFractionUnitChange, placeName, onOpenPlaces, onClose,
 }: SettingsSheetProps) {
   return (
@@ -287,16 +277,16 @@ export function SettingsSheet({
       </Group>
 
       <Group title="外観">
-        {/* placeholder: not wired up yet (dark mode comes after the settings are settled) */}
         <div className="sheet-field">
           <span>テーマ</span>
-          <div className="mode-toggle sheet-toggle sheet-disabled" role="group" aria-label="テーマ">
-            <button type="button" disabled>システム</button>
-            <button type="button" aria-pressed="true" disabled>ライト</button>
-            <button type="button" disabled>ダーク</button>
+          <div className="mode-toggle sheet-toggle" role="group" aria-label="テーマ">
+            {THEMES.map(([value, label]) => (
+              <button key={value} type="button" aria-pressed={theme === value} onClick={() => onThemeChange(value)}>
+                {label}
+              </button>
+            ))}
           </div>
         </div>
-        <p className="sheet-note">ダークモードは準備中です。</p>
       </Group>
 
       <NotifyGroup notify={notify} onChange={onNotifyChange} />

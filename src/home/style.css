@@ -6,7 +6,7 @@
 .ta-ht { color: var(--sub); font-size: 12px; }
 .ta-hp { color: var(--accent); font-size: 12px; }
 /* header stays at the top while the page scrolls */
-.home-top { position: sticky; top: 0; z-index: 5; background: var(--bg); display: flex; justify-content: space-between; align-items: center; padding: 14px 16px 6px; }
+.home-top { position: sticky; top: 0; z-index: 5; background: var(--card); display: flex; justify-content: space-between; align-items: center; padding: 14px 16px 6px; }
 .home-place { font-size: 15px; color: var(--sub); }
 .tb-hero { background: var(--card); padding: 15vh 16px 18px; text-align: center; }
 .tb-date { color: var(--sub); font-size: 14px; }

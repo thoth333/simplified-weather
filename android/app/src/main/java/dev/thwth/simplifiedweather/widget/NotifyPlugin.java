@@ -1,11 +1,8 @@
 package dev.thwth.simplifiedweather.widget;
 
 import android.Manifest;
-import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
 import android.provider.Settings;
 
 import androidx.core.app.NotificationManagerCompat;
@@ -35,7 +32,7 @@ public class NotifyPlugin extends Plugin {
     @PluginMethod
     public void configure(PluginCall call) {
         new Store(getContext()).saveNotify(call.getBoolean("enabled", false), call.getInt("hour", 7), call.getInt("minute", 0),
-                call.getString("mode", "fraction"), call.getString("dateMode", "normal"), call.getBoolean("weekday", true));
+                call.getString("mode", "fraction"), call.getString("dateMode", "normal"));
         NotifyScheduler.schedule(getContext());
         call.resolve();
     }
@@ -74,32 +71,4 @@ public class NotifyPlugin extends Plugin {
         call.resolve();
     }
 
-    /** Temporary: posts the notification a few seconds from now with the saved settings and the current hour. */
-    @PluginMethod
-    public void test(PluginCall call) {
-        if (Build.VERSION.SDK_INT >= 33 && getPermissionState("notifications") != PermissionState.GRANTED) {
-            requestPermissionForAlias("notifications", call, "afterTestPermission");
-            return;
-        }
-        startTest(call);
-    }
-
-    @PermissionCallback
-    private void afterTestPermission(PluginCall call) {
-        if (allowed()) startTest(call);
-        else call.reject("denied");
-    }
-
-    private void startTest(PluginCall call) {
-        Context app = getContext().getApplicationContext();
-        int hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY);
-        new Handler(Looper.getMainLooper()).postDelayed(() -> new Thread(() -> {
-            try {
-                NotifyReceiver.post(app, hour);
-            } catch (Exception ignored) {
-                // offline and nothing cached
-            }
-        }).start(), call.getInt("delayMs", 2500));
-        call.resolve();
-    }
 }
