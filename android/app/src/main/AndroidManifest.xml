@@ -24,6 +24,16 @@
 
         </activity>
 
+        <!-- per-widget settings: shown when a widget is placed and from its long-press menu -->
+        <activity
+            android:name=".widget.WidgetConfigActivity"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
         <receiver
             android:name=".widget.WidgetProviders$S1"
             android:label="約分天気 小 S1 数字中心"
@@ -84,6 +94,15 @@
                 android:resource="@xml/widget_l2" />
         </receiver>
 
+        <!-- daily notification: the alarm, and re-arming it after boot / app update -->
+        <receiver android:name=".widget.NotifyReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="dev.thwth.simplifiedweather.NOTIFY" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -98,6 +117,8 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 </manifest>

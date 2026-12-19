@@ -1,8 +1,9 @@
 import { registerPlugin } from '@capacitor/core';
 import type { Mode } from '../core/simplify';
+import type { Unit } from '../core/unit';
 
 interface WidgetBridgePlugin {
-  sync(options: { mode: Mode; fractionUnit: boolean; name: string; latitude: number; longitude: number }): Promise<void>;
+  sync(options: { mode: Mode; dateMode: Mode; showWeekday: boolean; unit: Unit; fractionUnit: boolean; name: string; latitude: number; longitude: number; hereLatitude?: number; hereLongitude?: number; favorites: { name: string; latitude: number; longitude: number }[] }): Promise<void>;
 }
 
 const WidgetBridge = registerPlugin<WidgetBridgePlugin>('WidgetBridge');

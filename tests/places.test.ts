@@ -15,6 +15,10 @@ describe('places', () => {
     expect(list).toHaveLength(MAX_SAVED);
     expect(list[0]?.name).toBe(`p${MAX_SAVED + 2}`);
   });
+  it('never saves the 現在地 entry', () => {
+    const here: Place = { ...p('現在地', 35), gps: true };
+    expect(addPlace([p('a', 36)], here).map((x) => x.name)).toEqual(['a']);
+  });
   it('removes by position', () => {
     expect(removePlace([p('a', 35), p('b', 36)], p('x', 35.002)).map((x) => x.name)).toEqual(['b']);
   });

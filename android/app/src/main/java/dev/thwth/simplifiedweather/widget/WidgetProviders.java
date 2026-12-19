@@ -16,6 +16,12 @@ public final class WidgetProviders {
         }
 
         @Override
+        public void onDeleted(Context context, int[] ids) {
+            Store store = new Store(context);
+            for (int id : ids) store.removeWidget(id);
+        }
+
+        @Override
         public void onAppWidgetOptionsChanged(Context context, AppWidgetManager mgr, int id, Bundle newOptions) {
             Updater.refreshAsync(context, goAsync(), false);
         }

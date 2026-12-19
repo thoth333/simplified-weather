@@ -1,4 +1,4 @@
-import { describeWeather, type IconKey } from './weatherCode';
+import { codeAtTemperature, dailyCodeFromHours, describeWeather, type IconKey } from './weatherCode';
 
 const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast';
 const GEOCODING_URL = 'https://geocoding-api.open-meteo.com/v1/search';
@@ -9,6 +9,8 @@ export interface Place {
   area: string;
   latitude: number;
   longitude: number;
+  /** the "現在地" entry: coordinates follow the device and are never saved as a favorite */
+  gps?: boolean;
 }
 
 export interface DayForecast {
@@ -85,7 +87,12 @@ export async function fetchForecast(
     dailyProb.set(t, p.daily.precipitation_probability_max?.[i] ?? null),
   );
 
-  const cur = describeWeather(m.current.weather_code);
+  const cur = describeWeather(codeAtTemperature(m.current.weather_code, m.current.temperature_2m));
+  const hourCodes = (m.hourly.time as string[]).map((time, i) => ({
+    time,
+    code: m.hourly.weather_code[i] as number,
+    temperature: m.hourly.temperature_2m[i] as number | null,
+  }));
   return {
     current: {
       time: m.current.time,
@@ -97,14 +104,15 @@ export async function fetchForecast(
     hourly: (m.hourly.time as string[]).flatMap((time, i) => {
       const temperature = m.hourly.temperature_2m[i];
       if (temperature == null) return [];
-      const w = describeWeather(m.hourly.weather_code[i]);
+      const w = describeWeather(codeAtTemperature(m.hourly.weather_code[i], temperature));
       return [{ time, label: w.label, icon: w.icon, temperature, precipProbability: hourlyProb.get(time) ?? null }];
     }),
     daily: (m.daily.time as string[]).flatMap((date, i) => {
       const max = m.daily.temperature_2m_max[i];
       const min = m.daily.temperature_2m_min[i];
       if (max == null || min == null) return [];
-      const w = describeWeather(m.daily.weather_code[i]);
+      const ofDay = hourCodes.filter((h) => h.time.startsWith(date) && h.temperature != null) as { code: number; temperature: number }[];
+      const w = describeWeather(dailyCodeFromHours(m.daily.weather_code[i], ofDay));
       return [{ date, label: w.label, icon: w.icon, max, min, precipProbability: dailyProb.get(date) ?? null }];
     }),
   };

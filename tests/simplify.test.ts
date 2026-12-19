@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import cases from './cases/simplify-cases.json';
-import { explain, formatPair, gcd, reduce, roundTemp, toDecimal } from '../src/core/simplify';
+import { formatPair, gcd, reduce, roundTemp, toDecimal } from '../src/core/simplify';
 
 describe('roundTemp', () => {
   it('rounds half away from zero', () => {
@@ -41,11 +41,3 @@ describe('toDecimal', () => {
   });
 });
 
-describe('explain', () => {
-  it('shows the steps when reducible', () => {
-    expect(explain(9, 6)).toBe('9 / 6 ÷ 3 = 3 / 2');
-  });
-  it('returns null when already irreducible', () => {
-    expect(explain(25, 12)).toBeNull();
-  });
-});

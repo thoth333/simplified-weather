@@ -1,20 +1,12 @@
-.home {
-  --bg: #fff; --card: #fff; --head: #0061ca; --text: #222; --sub: #777; --line: #e3e3e3; --accent: #0061ca;
-  --max: #f43f51; --min: #578cda; --sep: #aaa;
-  --ic-sun: #e8552b; --ic-cloud: #c3c8cf; --ic-rain: #2f78d6; --ic-moon: #e8b90f;
-  background: var(--bg); color: var(--text); min-height: 100vh;
-}
-[data-theme='dark'] .home {
-  --bg: #101114; --card: #1b1d22; --head: #0b3f80; --text: #ececec; --sub: #9a9fa8; --line: #2b2e35; --accent: #6aa5f0;
-  --max: #ff6b7a; --min: #7fa8e6; --sep: #666; --ic-cloud: #8a919c;
-}
-.ta-card { background: var(--card); margin: 10px 10px 0; border-radius: 8px; padding: 14px 12px; }
+.home { background: var(--bg); color: var(--text); min-height: 100vh; }
+.ta-card { background: var(--card); margin: 10px 10px 0; border-radius: var(--r-m); padding: 14px 12px; }
 .ta-hours { display: flex; overflow-x: auto; padding: 10px 4px; scrollbar-width: none; }
 .ta-hours::-webkit-scrollbar { display: none; }
 .ta-h { flex: none; width: 46px; display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 14px; }
 .ta-ht { color: var(--sub); font-size: 12px; }
 .ta-hp { color: var(--accent); font-size: 12px; }
-.home-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px 0; }
+/* header stays at the top while the page scrolls */
+.home-top { position: sticky; top: 0; z-index: 5; background: var(--bg); display: flex; justify-content: space-between; align-items: center; padding: 14px 16px 6px; }
 .home-place { font-size: 15px; color: var(--sub); }
 .tb-hero { background: var(--card); padding: 15vh 16px 18px; text-align: center; }
 .tb-date { color: var(--sub); font-size: 14px; }
@@ -32,3 +24,13 @@
 .tb-hero.no-switch { padding-bottom: 12vh; }
 /* CJK labels have taller line boxes than digits: fix the row height so 現在 does not push its column down */
 .ta-ht { display: block; line-height: 16px; height: 16px; }
+/* loading / error */
+.wait-pair { margin: 4px 0 8px; font-size: 68px; line-height: 1.1; font-weight: 700; color: var(--line); }
+.wait-pulse { animation: wait-pulse 1.2s ease-in-out infinite; }
+@keyframes wait-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+.wait-msg { text-align: center; color: var(--sub); padding: 8vh 24px 0; }
+.wait-msg p { margin: 0; font-size: 15px; }
+.wait-msg small { display: block; margin-top: 8px; font-size: 12px; word-break: break-all; }
+.wait-msg button { margin-top: 20px; font: inherit; font-size: 15px; font-weight: 700; color: var(--text); background: none; border: 2px solid var(--text); border-radius: var(--r-m); padding: 10px 22px; }
+/* the date at midnight is darker than the hour numbers so the day change stands out */
+.ta-ht.ta-date { color: var(--text); font-weight: 700; }

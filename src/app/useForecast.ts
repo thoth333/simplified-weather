@@ -7,7 +7,8 @@ export type ForecastState =
   | { status: 'error'; message: string }
   | { status: 'ready'; forecast: Forecast };
 
-export function useForecast(place: Place): ForecastState {
+/** `attempt` changes to load again (retry button). */
+export function useForecast(place: Place, attempt = 0): ForecastState {
   const [state, setState] = useState<ForecastState>({ status: 'loading' });
   useEffect(() => {
     let cancelled = false;
@@ -21,6 +22,6 @@ export function useForecast(place: Place): ForecastState {
     return () => {
       cancelled = true;
     };
-  }, [place.latitude, place.longitude]);
+  }, [place.latitude, place.longitude, attempt]);
   return state;
 }

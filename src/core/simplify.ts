@@ -81,9 +81,3 @@ export function formatPair(maxTemp: number, minTemp: number, mode: Mode): string
   return `${r.num} / ${r.den}`;
 }
 
-/** Calculation steps such as "9 / 6 ÷ 3 = 3 / 2" (null when nothing was reduced). */
-export function explain(maxTemp: number, minTemp: number): string | null {
-  const r = reduce(maxTemp, minTemp);
-  if (!r.reducible) return null;
-  return `${r.max} / ${r.min} ÷ ${r.divisor} = ${r.num} / ${r.den}`;
-}

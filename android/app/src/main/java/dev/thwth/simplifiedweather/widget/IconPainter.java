@@ -10,7 +10,7 @@ import androidx.core.graphics.PathParser;
 final class IconPainter {
     private IconPainter() {}
 
-    static final int SUN = 0xFFE8552B, CLOUD = 0xFFC3C8CF, RAIN = 0xFF2F78D6, MOON = 0xFFE8B90F;
+    static final int SUN = 0xFFE8552B, CLOUD = 0xFFC3C8CF, RAIN = 0xFF2F78D6, MOON = 0xFFE8B90F, SNOW = 0xFF13B5CF;
     private static final String CLOUD_PATH = "M15 33a7 7 0 0 1-1-13.9A10 10 0 0 1 33.4 17 8 8 0 0 1 34 33H15z";
 
     static void draw(Canvas c, String kind, boolean night, float x, float y, float size) {
@@ -36,19 +36,31 @@ final class IconPainter {
                 break;
             case "drizzle":
             case "rain": {
-                cloud(c, 2, -6);
-                Paint r = stroke(RAIN, 2.6f);
-                c.drawLine(16, 32, 14, 37, r);
-                if (kind.equals("rain")) c.drawLine(24, 32, 22, 40, r);
-                c.drawLine(32, 32, 30, 37, r);
+                // smaller cloud, bigger and thicker drops (rain: 4 long, drizzle: 3 short)
+                cloud(c, 7, -4, 0.82f);
+                if (kind.equals("rain")) {
+                    Paint r = stroke(RAIN, 3.4f);
+                    c.drawLine(13, 29, 10, 39, r);
+                    c.drawLine(21, 29, 16.8f, 43, r);
+                    c.drawLine(29, 29, 26, 39, r);
+                    c.drawLine(37, 29, 32.8f, 43, r);
+                } else {
+                    Paint r = stroke(RAIN, 3f);
+                    c.drawLine(15, 30, 13, 37, r);
+                    c.drawLine(24, 30, 22, 37, r);
+                    c.drawLine(33, 30, 31, 37, r);
+                }
                 break;
             }
             case "snow": {
                 cloud(c, 2, -6);
-                Paint f = fill(RAIN);
-                c.drawCircle(15, 35, 2.4f, f);
-                c.drawCircle(24, 39, 2.4f, f);
-                c.drawCircle(33, 35, 2.4f, f);
+                Paint f = stroke(SNOW, 2.6f);
+                float[][] flakes = {{13, 36}, {24, 41}, {35, 36}};
+                for (float[] p : flakes) {
+                    c.drawLine(p[0] - 5f, p[1], p[0] + 5f, p[1], f);
+                    c.drawLine(p[0] - 2.5f, p[1] - 4.3f, p[0] + 2.5f, p[1] + 4.3f, f);
+                    c.drawLine(p[0] - 2.5f, p[1] + 4.3f, p[0] + 2.5f, p[1] - 4.3f, f);
+                }
                 break;
             }
             case "thunder": {
@@ -81,9 +93,14 @@ final class IconPainter {
     }
 
     private static void cloud(Canvas c, float dx, float dy) {
+        cloud(c, dx, dy, 1f);
+    }
+
+    private static void cloud(Canvas c, float dx, float dy, float scale) {
         Path path = PathParser.createPathFromPathData(CLOUD_PATH);
         c.save();
         c.translate(dx, dy);
+        c.scale(scale, scale);
         c.drawPath(path, fill(CLOUD));
         c.restore();
     }

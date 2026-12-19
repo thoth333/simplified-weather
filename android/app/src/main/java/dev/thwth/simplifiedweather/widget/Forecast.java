@@ -14,6 +14,8 @@ public final class Forecast {
     public static final class Hour {
         public String time;
         public int code;
+        /** the model code before the snow correction (needed for the day summary) */
+        public int rawCode;
         public double temp;
         public Integer pop;
     }
@@ -48,8 +50,8 @@ public final class Forecast {
         Forecast f = new Forecast();
         JSONObject cur = m.getJSONObject("current");
         f.currentTime = cur.getString("time");
-        f.currentCode = cur.getInt("weather_code");
         f.currentTemp = observed != null ? observed : cur.getDouble("temperature_2m");
+        f.currentCode = Weather.codeAtTemperature(cur.getInt("weather_code"), cur.getDouble("temperature_2m"));
         f.isDay = cur.optInt("is_day", 1) == 1;
 
         JSONObject h = m.getJSONObject("hourly");
@@ -59,7 +61,9 @@ public final class Forecast {
             Hour x = new Hour();
             x.time = ht.getString(i);
             x.temp = hv.getDouble(i);
-            x.code = hc.isNull(i) ? 3 : hc.getInt(i);
+            int rawCode = hc.isNull(i) ? 3 : hc.getInt(i);
+            x.code = Weather.codeAtTemperature(rawCode, x.temp);
+            x.rawCode = rawCode;
             x.pop = hourPop.get(x.time);
             f.hours.add(x);
         }
@@ -72,7 +76,13 @@ public final class Forecast {
             x.date = dt.getString(i);
             x.max = dmax.getDouble(i);
             x.min = dmin.getDouble(i);
-            x.code = dc.isNull(i) ? 3 : dc.getInt(i);
+            List<Integer> codes = new ArrayList<>();
+            List<Double> temps = new ArrayList<>();
+            for (Hour hh : f.hours) if (hh.time.startsWith(x.date)) { codes.add(hh.rawCode); temps.add(hh.temp); }
+            int[] ca = new int[codes.size()];
+            double[] ta = new double[codes.size()];
+            for (int k = 0; k < ca.length; k++) { ca[k] = codes.get(k); ta[k] = temps.get(k); }
+            x.code = Weather.dailyCodeFromHours(dc.isNull(i) ? 3 : dc.getInt(i), ca, ta);
             x.pop = dayPop.get(x.date);
             f.days.add(x);
         }
@@ -82,6 +92,18 @@ public final class Forecast {
     private static void collect(JSONObject block, String key, Map<String, Integer> out) throws JSONException {
         JSONArray t = block.getJSONArray("time"), v = block.getJSONArray(key);
         for (int i = 0; i < t.length(); i++) if (!v.isNull(i)) out.put(t.getString(i), v.getInt(i));
+    }
+
+    /** Converts every temperature in place to the display unit (no-op for "C"). */
+    public Forecast convert(String unit) {
+        if (!"F".equals(unit)) return this;
+        currentTemp = Simplify.toUnit(currentTemp, unit);
+        for (Hour x : hours) x.temp = Simplify.toUnit(x.temp, unit);
+        for (Day x : days) {
+            x.max = Simplify.toUnit(x.max, unit);
+            x.min = Simplify.toUnit(x.min, unit);
+        }
+        return this;
     }
 
     /** The next `count` hours starting from the current hour (src/core/hours.ts). */

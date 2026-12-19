@@ -1,0 +1,14 @@
+/* Shared design tokens: colors, radii. Everything (home, sheets, widgets mock) reads these. */
+:root {
+  --bg: #fff; --card: #fff; --text: #222; --sub: #777; --line: #e3e3e3; --accent: #0061ca;
+  --fill: #4a4e57; --on-fill: #fff;
+  --max: #f43f51; --min: #578cda; --sep: #aaa;
+  --ic-sun: #e8552b; --ic-cloud: #c3c8cf; --ic-rain: #2f78d6; --ic-moon: #e8b90f; --ic-snow: #13b5cf;
+  /* corner radii: small (inputs, small toggles), medium (cards, buttons), large (big switch, sheets) */
+  --r-s: 8px; --r-m: 12px; --r-l: 16px;
+}
+[data-theme='dark'] {
+  --bg: #101114; --card: #1b1d22; --text: #ececec; --sub: #9a9fa8; --line: #2b2e35; --accent: #6aa5f0;
+  --fill: #ececec; --on-fill: #101114;
+  --max: #ff6b7a; --min: #7fa8e6; --sep: #666; --ic-cloud: #8a919c; --ic-snow: #4fd1e6;
+}

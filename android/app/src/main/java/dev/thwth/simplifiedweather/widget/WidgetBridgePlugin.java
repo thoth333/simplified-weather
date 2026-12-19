@@ -16,10 +16,16 @@ public class WidgetBridgePlugin extends Plugin {
             return;
         }
         Store store = new Store(getContext());
-        boolean placeChanged = lat != store.lat() || lon != store.lon();
-        store.saveSettings(call.getString("mode", "fraction"), call.getBoolean("fractionUnit", true),
+        store.saveSettings(call.getString("mode", "fraction"), call.getString("dateMode", "normal"), call.getBoolean("showWeekday", true), "F".equals(call.getString("unit")) ? "F" : "C",
+                call.getBoolean("fractionUnit", true),
                 call.getString("name", ""), lat, lon);
-        Updater.refreshAsync(getContext(), null, placeChanged || !store.dataMatchesPlace());
+        com.getcapacitor.JSArray favorites = call.getArray("favorites");
+        if (favorites != null) store.saveFavorites(favorites.toString());
+        // the position of 現在地 (null while another place is shown: keep the last known one)
+        Double hereLat = call.getDouble("hereLatitude"), hereLon = call.getDouble("hereLongitude");
+        if (hereLat != null && hereLon != null) store.saveHere(hereLat, hereLon);
+        // fetches only places that have no data yet; the periodic update refreshes the rest
+        Updater.refreshAsync(getContext(), null, false);
         call.resolve();
     }
 }

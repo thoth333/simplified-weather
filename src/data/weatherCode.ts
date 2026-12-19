@@ -31,6 +31,7 @@ const TABLE: Record<number, Entry> = {
   65: { label: '強い雨', icon: 'rain' },
   66: { label: '弱い着氷性の雨', icon: 'rain' },
   67: { label: '強い着氷性の雨', icon: 'rain' },
+  68: { label: 'みぞれ', icon: 'snow' },
   71: { label: '弱い雪', icon: 'snow' },
   73: { label: '雪', icon: 'snow' },
   75: { label: '強い雪', icon: 'snow' },
@@ -47,4 +48,36 @@ const TABLE: Record<number, Entry> = {
 
 export function describeWeather(code: number): Entry {
   return TABLE[code] ?? { label: '不明', icon: 'cloudy' };
+}
+
+// --- Snow correction -------------------------------------------------------
+// The JMA model reports rain for cold precipitation (it returns snowfall = 0 even at 0.6 °C),
+// while other apps and the JMA forecasts say snow. Correct by the surface temperature.
+// The Java widget implements the same rules (Weather.java); shared cases: tests/weather.test.ts.
+
+const WET = new Set([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82]);
+const HEAVY = new Set([55, 57, 65, 67, 82]);
+/** at or below this temperature (℃) precipitation falls as snow */
+export const SNOW_MAX = 1.0;
+/** above SNOW_MAX and up to this: みぞれ */
+export const SLEET_MAX = 2.0;
+
+/** WMO code for rain-like precipitation at this temperature: snow (73/75), みぞれ (68) or unchanged. */
+export function codeAtTemperature(code: number, temperature: number): number {
+  if (!WET.has(code)) return code;
+  if (temperature <= SNOW_MAX) return HEAVY.has(code) ? 75 : 73;
+  if (temperature <= SLEET_MAX) return 68;
+  return code;
+}
+
+/** A day is snow (or みぞれ) when at least half of its wet hours are; otherwise the model's code stays. */
+export function dailyCodeFromHours(code: number, hours: { code: number; temperature: number }[]): number {
+  if (!WET.has(code)) return code;
+  const wet = hours.filter((h) => WET.has(h.code));
+  if (wet.length === 0) return code;
+  const adjusted = wet.map((h) => codeAtTemperature(h.code, h.temperature));
+  const snow = adjusted.filter((c) => c === 73 || c === 75).length;
+  const sleet = adjusted.filter((c) => c === 68).length;
+  if ((snow + sleet) * 2 < wet.length) return code;
+  return snow * 2 >= snow + sleet ? 73 : 68;
 }

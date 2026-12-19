@@ -1,11 +1,21 @@
 import { useEffect, useState } from 'react';
 import type { Mode } from '../core/simplify';
+import type { Unit } from '../core/unit';
+import type { NotifyConfig } from './notify';
 
 const KEY = 'simplified-weather.settings.v1';
 
 export interface Settings {
   mode: Mode;
-  /** keep the ℃ unit on reduced pairs (undecided: kept on while designing) */
+  /** how month/day is written in the lists (same three forms as the temperatures, set separately) */
+  dateMode: Mode;
+  /** write the weekday after dates (app, widgets and notification) */
+  showWeekday: boolean;
+  /** the daily notification */
+  notify: NotifyConfig;
+  /** temperature unit: ℃ or ℉ */
+  unit: Unit;
+  /** keep the unit (℃ / °F) on reduced pairs */
   fractionUnit: boolean;
   /** show the large 通常/約分/小数 switch on the home screen */
   showSwitch: boolean;
@@ -13,13 +23,16 @@ export interface Settings {
   theme: 'system' | 'light' | 'dark';
 }
 
-// Dark mode is postponed: light only until the light designs are settled.
-const DEFAULTS: Settings = { mode: 'fraction', theme: 'light', fractionUnit: true, showSwitch: true };
+const DEFAULTS: Settings = { mode: 'fraction', dateMode: 'normal', showWeekday: true, notify: { enabled: false, time: '07:00', mode: 'fraction', dateMode: 'normal', weekday: true }, unit: 'C', theme: 'light', fractionUnit: true, showSwitch: false };
+
+function merge(saved: Partial<Settings>): Settings {
+  return { ...DEFAULTS, ...saved, notify: { ...DEFAULTS.notify, ...saved.notify } };
+}
 
 function load(): Settings {
   try {
     const raw = localStorage.getItem(KEY);
-    return raw ? { ...DEFAULTS, ...JSON.parse(raw) } : DEFAULTS;
+    return raw ? merge(JSON.parse(raw)) : DEFAULTS;
   } catch {
     return DEFAULTS;
   }

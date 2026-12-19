@@ -8,5 +8,8 @@
     android:targetCellHeight="2"
     android:updatePeriodMillis="1800000"
     android:initialLayout="@layout/widget_image"
+    android:previewImage="@drawable/widget_preview_s1"
+    android:configure="dev.thwth.simplifiedweather.widget.WidgetConfigActivity"
+    android:widgetFeatures="reconfigurable"
     android:resizeMode="horizontal|vertical"
     android:widgetCategory="home_screen" />

@@ -69,13 +69,25 @@ export function Icon({ kind, night = false, size = 32, className }: Props) {
         );
       case 'drizzle':
       case 'rain':
+        // smaller cloud, bigger and thicker drops (rain: 4 long, drizzle: 3 short)
         return (
           <>
-            <path d={CLOUD} transform="translate(2 -6)" className="ic-cloud-fill" />
-            <g className="ic-rain-stroke" strokeWidth={2.6} strokeLinecap="round">
-              <line x1={16} y1={32} x2={14} y2={37} />
-              {kind === 'rain' && <line x1={24} y1={32} x2={22} y2={40} />}
-              <line x1={32} y1={32} x2={30} y2={37} />
+            <path d={CLOUD} transform="translate(7 -4) scale(.82)" className="ic-cloud-fill" />
+            <g className="ic-rain-stroke" strokeWidth={kind === 'rain' ? 3.4 : 3} strokeLinecap="round">
+              {kind === 'rain' ? (
+                <>
+                  <line x1={13} y1={29} x2={10} y2={39} />
+                  <line x1={21} y1={29} x2={16.8} y2={43} />
+                  <line x1={29} y1={29} x2={26} y2={39} />
+                  <line x1={37} y1={29} x2={32.8} y2={43} />
+                </>
+              ) : (
+                <>
+                  <line x1={15} y1={30} x2={13} y2={37} />
+                  <line x1={24} y1={30} x2={22} y2={37} />
+                  <line x1={33} y1={30} x2={31} y2={37} />
+                </>
+              )}
             </g>
           </>
         );
@@ -83,10 +95,14 @@ export function Icon({ kind, night = false, size = 32, className }: Props) {
         return (
           <>
             <path d={CLOUD} transform="translate(2 -6)" className="ic-cloud-fill" />
-            <g className="ic-snow-fill">
-              <circle cx={15} cy={35} r={2.4} />
-              <circle cx={24} cy={39} r={2.4} />
-              <circle cx={33} cy={35} r={2.4} />
+            <g className="ic-snow-stroke" strokeWidth={2.6} strokeLinecap="round">
+              {[[13, 36], [24, 41], [35, 36]].map(([cx, cy]) => (
+                <g key={cx}>
+                  <line x1={cx! - 5} y1={cy} x2={cx! + 5} y2={cy} />
+                  <line x1={cx! - 2.5} y1={cy! - 4.3} x2={cx! + 2.5} y2={cy! + 4.3} />
+                  <line x1={cx! - 2.5} y1={cy! + 4.3} x2={cx! + 2.5} y2={cy! - 4.3} />
+                </g>
+              ))}
             </g>
           </>
         );
