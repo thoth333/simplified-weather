@@ -86,7 +86,7 @@ final class Store {
         /** "app" (follow the app) | fraction | decimal | normal: how month/day is written */
         String dateMode = "app";
         /** "light" | "dark" */
-        String theme = "light";
+        String theme = "system";
         /** background opacity, 0-100 */
         int opacity = 100;
         /** "app" (follow the app) | "here" (last known position) | "fixed" */
@@ -113,7 +113,7 @@ final class Store {
             JSONObject o = new JSONObject(raw);
             w.mode = o.optString("mode", "app");
             w.dateMode = o.optString("dateMode", "app");
-            w.theme = o.optString("theme", "light");
+            w.theme = o.optString("theme", "system");
             w.opacity = o.optInt("opacity", 100);
             w.placeKind = o.optString("placeKind", "app");
             w.placeName = o.optString("placeName", "");

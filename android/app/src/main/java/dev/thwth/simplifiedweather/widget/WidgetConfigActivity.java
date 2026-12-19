@@ -90,7 +90,7 @@ public class WidgetConfigActivity extends Activity {
         body.addView(note("「アプリ設定」は、アプリの設定に合わせます。"));
 
         body.addView(caption("外観", true));
-        themeSeg = new Segmented(new String[]{"light", "dark"}, new String[]{"ライト", "ダーク"}, cur.theme);
+        themeSeg = new Segmented(new String[]{"system", "light", "dark"}, new String[]{"システム", "ライト", "ダーク"}, cur.theme);
         body.addView(field("テーマ", themeSeg.view));
         opacityValue = text(cur.opacity + "%", 15, INK, false);
         body.addView(field("背景の濃さ", opacityValue));
@@ -242,6 +242,11 @@ public class WidgetConfigActivity extends Activity {
             view.setPadding(dp(1), dp(1), dp(1), dp(1)); // keeps the cells off the border line
             for (int i = 0; i < keys.length; i++) {
                 final int index = i;
+                if (i > 0) { // divider between cells
+                    View line = new View(WidgetConfigActivity.this);
+                    line.setBackgroundColor(INK);
+                    view.addView(line, new LinearLayout.LayoutParams(dp(1), ViewGroup.LayoutParams.MATCH_PARENT));
+                }
                 TextView t = text(labels[i], 14, INK, false);
                 t.setGravity(Gravity.CENTER);
                 t.setPadding(dp(12), dp(7), dp(12), dp(7));

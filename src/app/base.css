@@ -32,8 +32,9 @@ body { font-family: system-ui, 'Noto Sans JP', sans-serif; font-feature-settings
 .pair-unit { font-size: 0.5em; font-weight: 500; }
 .pair-unit-frac { display: none; }
 html.u-frac .pair-unit-frac, .u-frac .pair-unit-frac { display: inline; }
-.mode-switch { display: flex; margin: 0 auto; width: calc(100% - 48px); max-width: 360px; border: 2px solid var(--text, #333); border-radius: var(--r-l); overflow: hidden; }
-.mode-switch button { flex: 1; padding: 14px 0; border: 0; border-right: 2px solid var(--text, #333); background: transparent; color: var(--text, #333); font: inherit; font-size: 20px; font-weight: 700; }
+.mode-switch { display: flex; margin: 0 auto; width: calc(100% - 48px); max-width: 320px; border: 3px solid var(--fill, #4a4e57); border-radius: var(--r-m); overflow: hidden; }
+.mode-switch button { flex: 1; min-height: 56px; padding: 0; border: 0; background: transparent; color: var(--text, #333); font: inherit; font-size: 20px; font-weight: 700; }
+.mode-switch button + button { border-left: 2px solid var(--fill, #4a4e57); }
 .mode-switch button:last-child { border-right: 0; }
 .mode-switch button[aria-pressed='true'] { background: var(--fill, #4a4e57); color: var(--on-fill, #fff); }
 html, body { overscroll-behavior: none; }

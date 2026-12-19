@@ -81,6 +81,12 @@ public final class Updater {
         if (!places.isEmpty()) s.keepOnly(places.keySet());
     }
 
+    /** the device is in dark mode now */
+    static boolean systemDark(Context ctx) {
+        return (ctx.getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
+                == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+    }
+
     static void renderAll(Context ctx) {
         Store s = new Store(ctx);
         AppWidgetManager mgr = AppWidgetManager.getInstance(ctx);
@@ -99,7 +105,7 @@ public final class Updater {
                 opt.weekday = s.weekday();
                 opt.tempUnit = s.tempUnit();
                 opt.fractionUnit = s.unit();
-                opt.dark = "dark".equals(ws.theme);
+                opt.dark = "dark".equals(ws.theme) || ("system".equals(ws.theme) && systemDark(ctx));
                 opt.opacity = ws.opacity;
                 RemoteViews rv = new RemoteViews(ctx.getPackageName(), R.layout.widget_image);
                 Store.Data d = s.data(place.key());

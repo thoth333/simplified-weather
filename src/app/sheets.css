@@ -23,6 +23,7 @@
 .sheet-field { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; font-size: 15px; }
 .sheet-toggle { border: 1px solid var(--text); border-radius: var(--r-s); overflow: hidden; }
 .sheet-toggle button { font-size: 14px; padding: 7px 16px; color: var(--text); }
+.sheet-toggle button + button { border-left: 1px solid var(--text); }
 .sheet-toggle button[aria-pressed='true'] { background: var(--fill); color: var(--on-fill); }
 .sheet-note { color: var(--sub); font-size: 12px; line-height: 1.6; margin: 6px 0 0; }
 .sheet-group { margin-top: 22px; }
